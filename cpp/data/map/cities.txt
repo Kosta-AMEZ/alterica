@@ -1,0 +1,60 @@
+# Cities: each heads a state made of the provinces around it. province = the province it stands in
+city = { name = "Drinholm" province = 25 x = 1767 y = 845 capital = yes }
+city = { name = "South Kastira" province = 16 x = 1597 y = 603 capital = no }
+city = { name = "Lower Ulmova" province = 9 x = 1287 y = 571 capital = no }
+city = { name = "Lower Kastar" province = 22 x = 1635 y = 987 capital = no }
+city = { name = "Vesing" province = 6 x = 1217 y = 701 capital = no }
+city = { name = "Ulmost" province = 15 x = 1353 y = 831 capital = no }
+city = { name = "Tolava" province = 26 x = 1765 y = 621 capital = no }
+city = { name = "Morund" province = 1 x = 1451 y = 541 capital = no }
+city = { name = "Velost" province = 14 x = 1569 y = 871 capital = no }
+city = { name = "Morova" province = 5 x = 1655 y = 763 capital = no }
+city = { name = "Torreon" province = 32 x = 1353 y = 1007 capital = yes }
+city = { name = "Lorena" province = 33 x = 1453 y = 1037 capital = no }
+city = { name = "Ghal" province = 36 x = 1405 y = 1153 capital = yes }
+city = { name = "Mirash" province = 40 x = 1435 y = 1237 capital = no }
+city = { name = "Bashinvar" province = 43 x = 1705 y = 1085 capital = yes }
+city = { name = "Mikulov" province = 42 x = 1537 y = 1101 capital = no }
+city = { name = "Kadarevo" province = 227 x = 1915 y = 1199 capital = yes }
+city = { name = "Malosarin" province = 228 x = 1767 y = 1211 capital = no }
+city = { name = "Sarin" province = 57 x = 2061 y = 809 capital = yes }
+city = { name = "Stenin" province = 53 x = 2445 y = 845 capital = no }
+city = { name = "Krasor" province = 63 x = 2617 y = 941 capital = no }
+city = { name = "Tarnica" province = 60 x = 1965 y = 999 capital = no }
+city = { name = "Volograd" province = 79 x = 2679 y = 725 capital = no }
+city = { name = "Zelin" province = 76 x = 1789 y = 1059 capital = no }
+city = { name = "Stenograd" province = 82 x = 2253 y = 907 capital = no }
+city = { name = "North Dubin" province = 54 x = 1971 y = 803 capital = no }
+city = { name = "Targov" province = 113 x = 2033 y = 673 capital = yes }
+city = { name = "Upper Beloz" province = 89 x = 2271 y = 473 capital = no }
+city = { name = "Belir" province = 90 x = 2283 y = 679 capital = no }
+city = { name = "Belina" province = 116 x = 2377 y = 797 capital = no }
+city = { name = "Tashar" province = 98 x = 2513 y = 745 capital = no }
+city = { name = "Sarek" province = 100 x = 2273 y = 241 capital = no }
+city = { name = "Meshoz" province = 97 x = 2539 y = 607 capital = no }
+city = { name = "South Tashabad" province = 111 x = 2413 y = 395 capital = no }
+city = { name = "Ilkova" province = 110 x = 2055 y = 363 capital = no }
+city = { name = "Borheim" province = 131 x = 1817 y = 267 capital = yes }
+city = { name = "New Borund" province = 129 x = 1685 y = 419 capital = no }
+city = { name = "Lower Borka" province = 135 x = 1857 y = 507 capital = no }
+city = { name = "Ulvheim" province = 119 x = 1959 y = 401 capital = no }
+city = { name = "Borund" province = 137 x = 1681 y = 535 capital = no }
+city = { name = "Oserin" province = 158 x = 1545 y = 209 capital = yes }
+city = { name = "Aelan" province = 150 x = 1667 y = 295 capital = no }
+city = { name = "Ithith" province = 154 x = 1437 y = 435 capital = no }
+city = { name = "Lirwen" province = 156 x = 1581 y = 461 capital = no }
+city = { name = "Celeria" province = 145 x = 1371 y = 311 capital = no }
+city = { name = "Cankadar" province = 162 x = 2261 y = 1319 capital = yes }
+city = { name = "Sofulu" province = 192 x = 2377 y = 1137 capital = no }
+city = { name = "Peylan" province = 199 x = 1963 y = 1357 capital = no }
+city = { name = "Karorum" province = 197 x = 1577 y = 1379 capital = no }
+city = { name = "Serice" province = 208 x = 2113 y = 1305 capital = no }
+city = { name = "Eskara" province = 194 x = 2083 y = 1103 capital = no }
+city = { name = "Malara" province = 195 x = 1949 y = 1505 capital = no }
+city = { name = "Palice" province = 207 x = 2231 y = 1079 capital = no }
+city = { name = "Ferye" province = 196 x = 1825 y = 1275 capital = no }
+city = { name = "Melium" province = 160 x = 2631 y = 1213 capital = no }
+city = { name = "Gumul" province = 178 x = 1739 y = 1481 capital = no }
+city = { name = "Tarara" province = 183 x = 1973 y = 1191 capital = no }
+city = { name = "Horeon" province = 193 x = 2517 y = 1061 capital = no }
+city = { name = "Otium" province = 177 x = 2497 y = 1333 capital = no }

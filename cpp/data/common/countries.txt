@@ -1,0 +1,20 @@
+# The realms of Alterica.
+# color: the flag colour (softened on the map) · capital: province id · personality: how the AI plays it
+# culture: the name of its people · newspaper: the paper that reports the news to its players
+# sparse: share of the starting population in its countryside (cities keep their people)
+country = { key = DRI name = "Drinia"    color = { 95 128 133 }  capital = 25  personality = Expansionist culture = "Drinian"    newspaper = "The Drinian Herald" }
+country = { key = TOR name = "Torrea"    color = { 187 47 0 }    capital = 32  personality = Opportunist  culture = "Torrean"    newspaper = "The Torrean Courier"   sparse = 0.5 }
+country = { key = GHA name = "Ghalgia"   color = { 96 82 28 }    capital = 36  personality = Defensive    culture = "Ghalgian"   newspaper = "The Ghalgian Gazette"  sparse = 0.5 }
+country = { key = PIR name = "Pironia"   color = { 178 129 80 }  capital = 43  personality = Diplomatic   culture = "Pironian"   newspaper = "The Pironian Messenger" sparse = 0.5 }
+country = { key = KAV name = "Kavaria"   color = { 133 178 133 } capital = 227 personality = Defensive    culture = "Kavarian"   newspaper = "The Kadarevo Chronicle" sparse = 0.5 }
+country = { key = TAN name = "Tarnovia"  color = { 27 67 27 }    capital = 57  personality = Aggressive   culture = "Tarnovian"  newspaper = "The Sarin Morning Post" }
+country = { key = TAG name = "Targovia"  color = { 234 212 137 } capital = 113 personality = Opportunist  culture = "Targovian"  newspaper = "The Targovian Times" }
+country = { key = BOR name = "Boria"     color = { 93 69 38 }    capital = 131 personality = Aggressive   culture = "Borian"     newspaper = "The Borian Clarion" }
+country = { key = OSE name = "Oseria"    color = { 176 179 229 } capital = 158 personality = Isolationist culture = "Oserian"    newspaper = "The Oserian Observer" }
+country = { key = OTO name = "Otorum"    color = { 183 53 58 }   capital = 162 personality = Expansionist culture = "Otorumi"    newspaper = "The Cankadar Daily" }
+
+# Nations whose cultures were drawn by hand on the map (provinces.txt); elsewhere border
+# provinces get a small minority of a neighbouring people.
+hand_drawn_cultures = { DRI TOR GHA PIR KAV TAN OTO }
+# no minority of the second nation is placed in the first one's border provinces
+no_minority = { TAG = TAN }

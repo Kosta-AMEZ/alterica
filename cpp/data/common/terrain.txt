@@ -1,0 +1,16 @@
+# Kinds of ground. move: speed of armies · defence: bonus for the defender
+# color: the paper-map colour · height, relief: for the shaded relief of the map
+# tint: how the ground tints a nation's colour on the coloured map modes { r g b strength }
+# resources: chances of each raw good for provinces of this terrain (in order)
+terrain = { key = plains    name = "Plains"    move = 1.0  defence = 1.0  color = { 146 166 96 }  height = 0.25 relief = 0.05
+	resources = { grain = 0.45 cattle = 0.30 cotton = 0.25 } }
+terrain = { key = farmland  name = "Farmland"  move = 1.0  defence = 1.0  color = { 172 174 104 } height = 0.2  relief = 0.04 tint = { 240 226 150 0.12 }
+	resources = { grain = 0.7 cotton = 0.3 } }
+terrain = { key = forest    name = "Forest"    move = 0.75 defence = 1.2  color = { 76 112 60 }   height = 0.32 relief = 0.08 tint = { 30 70 34 0.26 }
+	resources = { wood = 0.8 cattle = 0.2 } }
+terrain = { key = hills     name = "Hills"     move = 0.7  defence = 1.25 color = { 150 140 98 }  height = 0.45 relief = 0.14 tint = { 200 176 128 0.22 }
+	resources = { cattle = 0.5 grain = 0.12 iron = 0.2 coal = 0.18 } }
+terrain = { key = mountains name = "Mountains" move = 0.4  defence = 1.5  color = { 138 128 116 } height = 0.55 relief = 0.2  tint = { 150 140 128 0.3 }
+	resources = { cattle = 0.3 iron = 0.35 coal = 0.35 } }
+terrain = { key = marsh     name = "Marsh"     move = 0.6  defence = 1.15 color = { 104 128 96 }  height = 0.1  relief = 0.03 tint = { 60 120 126 0.26 }
+	resources = { cattle = 0.5 grain = 0.5 } }

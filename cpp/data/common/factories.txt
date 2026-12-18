@@ -1,0 +1,6 @@
+# Factories. output: the good made and how much a level makes a month · inputs: per level a month
+# cost: gold to build a level · start_per_people: one level at game start for every so many people
+factory = { key = lumber_mill  name = "Lumber mill"  output = lumber  amount = 10 inputs = { wood = 10 }          cost = 250 start_per_people = 600000 }
+factory = { key = textile_mill name = "Textile mill" output = clothes amount = 10 inputs = { cotton = 10 }        cost = 350 start_per_people = 700000 start_min = 1 }
+factory = { key = steel_mill   name = "Steel mill"   output = steel   amount = 8  inputs = { iron = 6 coal = 6 }  cost = 450 start_per_people = 900000 }
+factory = { key = arms_factory name = "Arms factory" output = arms    amount = 8  inputs = { steel = 6 lumber = 2 } cost = 500 start_per_people = 1000000 }

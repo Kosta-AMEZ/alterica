@@ -1,0 +1,2631 @@
+# Provinces, in the order of their ids in provinces.png (id = index + 2).
+# owner: the nation that holds it in 1880 · terrain: plains, farmland, forest, hills or mountains
+# dev: how developed it is (sets its starting population) · center, bbox and area are in map pixels
+# cultures: hand-drawn shares of other cultures living there (the rest are the owner's people)
+province = {
+	id = 0
+	name = "Velira"
+	owner = DRI
+	terrain = farmland
+	dev = 15
+	coastal = no
+	center = { 1693 823 }
+	bbox = { 1614 756 1759 899 }
+	area = 11124
+}
+province = {
+	id = 1
+	name = "Morund"
+	owner = DRI
+	terrain = hills
+	dev = 7
+	coastal = no
+	center = { 1451 539 }
+	bbox = { 1354 502 1523 617 }
+	area = 11040
+}
+province = {
+	id = 2
+	name = "Gorova"
+	owner = DRI
+	terrain = farmland
+	dev = 11
+	coastal = no
+	center = { 1697 607 }
+	bbox = { 1644 562 1775 675 }
+	area = 7824
+}
+province = {
+	id = 3
+	name = "West Moring"
+	owner = DRI
+	terrain = mountains
+	dev = 4
+	coastal = no
+	center = { 1927 705 }
+	bbox = { 1876 582 1979 853 }
+	area = 12960
+	cultures = { TAN = 0.646 }
+}
+province = {
+	id = 4
+	name = "Moring"
+	owner = DRI
+	terrain = mountains
+	dev = 6
+	coastal = no
+	center = { 1763 927 }
+	bbox = { 1668 882 1827 967 }
+	area = 8336
+}
+province = {
+	id = 5
+	name = "Morova"
+	owner = DRI
+	terrain = plains
+	dev = 3
+	coastal = no
+	center = { 1655 767 }
+	bbox = { 1622 734 1685 793 }
+	area = 2460
+}
+province = {
+	id = 6
+	name = "Vesing"
+	owner = DRI
+	terrain = plains
+	dev = 12
+	coastal = yes
+	center = { 1259 671 }
+	bbox = { 1170 610 1333 753 }
+	area = 10164
+}
+province = {
+	id = 7
+	name = "Ulmira"
+	owner = DRI
+	terrain = mountains
+	dev = 4
+	coastal = no
+	center = { 1813 977 }
+	bbox = { 1752 836 1891 1027 }
+	area = 9760
+	cultures = { TAN = 0.747 }
+}
+province = {
+	id = 8
+	name = "Ulmava"
+	owner = DRI
+	terrain = mountains
+	dev = 8
+	coastal = no
+	center = { 1465 815 }
+	bbox = { 1370 704 1503 879 }
+	area = 12616
+}
+province = {
+	id = 9
+	name = "Lower Ulmova"
+	owner = DRI
+	terrain = farmland
+	dev = 14
+	coastal = yes
+	center = { 1301 569 }
+	bbox = { 1240 478 1415 625 }
+	area = 15296
+}
+province = {
+	id = 10
+	name = "Kastar"
+	owner = DRI
+	terrain = hills
+	dev = 7
+	coastal = no
+	center = { 1641 905 }
+	bbox = { 1592 814 1701 973 }
+	area = 10352
+}
+province = {
+	id = 11
+	name = "Gorava"
+	owner = DRI
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 1609 1051 }
+	bbox = { 1564 1018 1767 1077 }
+	area = 5880
+	cultures = { PIR = 0.821 }
+}
+province = {
+	id = 12
+	name = "Veleth"
+	owner = DRI
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 1729 695 }
+	bbox = { 1684 650 1779 739 }
+	area = 4972
+}
+province = {
+	id = 13
+	name = "Toleth"
+	owner = DRI
+	terrain = mountains
+	dev = 2
+	coastal = yes
+	center = { 1397 907 }
+	bbox = { 1342 852 1447 961 }
+	area = 5624
+	cultures = { TOR = 0.873 }
+}
+province = {
+	id = 14
+	name = "Velost"
+	owner = DRI
+	terrain = hills
+	dev = 8
+	coastal = no
+	center = { 1565 873 }
+	bbox = { 1452 822 1607 945 }
+	area = 11844
+	cultures = { TOR = 0.718 }
+}
+province = {
+	id = 15
+	name = "Ulmost"
+	owner = DRI
+	terrain = hills
+	dev = 14
+	coastal = yes
+	center = { 1361 811 }
+	bbox = { 1224 702 1431 903 }
+	area = 21528
+}
+province = {
+	id = 16
+	name = "South Kastira"
+	owner = DRI
+	terrain = farmland
+	dev = 13
+	coastal = no
+	center = { 1593 601 }
+	bbox = { 1542 552 1659 659 }
+	area = 8156
+}
+province = {
+	id = 17
+	name = "Old Vesing"
+	owner = DRI
+	terrain = farmland
+	dev = 15
+	coastal = no
+	center = { 1573 525 }
+	bbox = { 1482 484 1641 575 }
+	area = 8608
+}
+province = {
+	id = 18
+	name = "North Mororn"
+	owner = DRI
+	terrain = mountains
+	dev = 8
+	coastal = no
+	center = { 1825 675 }
+	bbox = { 1760 584 1897 731 }
+	area = 14340
+}
+province = {
+	id = 19
+	name = "Old Veling"
+	owner = DRI
+	terrain = forest
+	dev = 8
+	coastal = no
+	center = { 1531 743 }
+	bbox = { 1470 636 1587 787 }
+	area = 10720
+}
+province = {
+	id = 20
+	name = "South Veling"
+	owner = DRI
+	terrain = mountains
+	dev = 6
+	coastal = no
+	center = { 1841 783 }
+	bbox = { 1726 722 1905 859 }
+	area = 14656
+	cultures = { TAN = 0.4 }
+}
+province = {
+	id = 21
+	name = "Vesar"
+	owner = DRI
+	terrain = farmland
+	dev = 14
+	coastal = no
+	center = { 1653 679 }
+	bbox = { 1596 624 1739 765 }
+	area = 9536
+}
+province = {
+	id = 22
+	name = "Lower Kastar"
+	owner = DRI
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 1665 999 }
+	bbox = { 1578 946 1775 1033 }
+	area = 11956
+	cultures = { PIR = 0.115 }
+}
+province = {
+	id = 23
+	name = "East Kasteth"
+	owner = DRI
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 1535 975 }
+	bbox = { 1480 900 1593 1039 }
+	area = 9720
+	cultures = { TOR = 0.263 }
+}
+province = {
+	id = 24
+	name = "Branira"
+	owner = DRI
+	terrain = mountains
+	dev = 6
+	coastal = no
+	center = { 1331 685 }
+	bbox = { 1282 600 1383 729 }
+	area = 8032
+}
+province = {
+	id = 25
+	name = "Drinholm"
+	owner = DRI
+	terrain = farmland
+	dev = 23
+	coastal = no
+	center = { 1773 847 }
+	bbox = { 1720 778 1857 915 }
+	area = 9720
+	cultures = { TAN = 0.274 }
+}
+province = {
+	id = 26
+	name = "Tolava"
+	owner = DRI
+	terrain = hills
+	dev = 2
+	coastal = no
+	center = { 1769 605 }
+	bbox = { 1732 568 1817 641 }
+	area = 4192
+}
+province = {
+	id = 27
+	name = "Berano"
+	owner = TOR
+	terrain = mountains
+	dev = 8
+	coastal = no
+	center = { 1419 973 }
+	bbox = { 1374 924 1455 1029 }
+	area = 5720
+	cultures = { DRI = 0.118 }
+}
+province = {
+	id = 28
+	name = "Torena"
+	owner = TOR
+	terrain = forest
+	dev = 5
+	coastal = yes
+	center = { 1369 979 }
+	bbox = { 1328 954 1389 1001 }
+	area = 1780
+}
+province = {
+	id = 29
+	name = "Torilla"
+	owner = TOR
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 1457 929 }
+	bbox = { 1418 880 1497 955 }
+	area = 3272
+}
+province = {
+	id = 30
+	name = "Lorosa"
+	owner = TOR
+	terrain = plains
+	dev = 4
+	coastal = yes
+	center = { 1363 1045 }
+	bbox = { 1324 1020 1381 1065 }
+	area = 1448
+}
+province = {
+	id = 31
+	name = "Upper Lorosa"
+	owner = TOR
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 1463 995 }
+	bbox = { 1446 954 1499 1039 }
+	area = 2872
+	cultures = { DRI = 0.51 }
+}
+province = {
+	id = 32
+	name = "Torreon"
+	owner = TOR
+	terrain = plains
+	dev = 11
+	coastal = yes
+	center = { 1355 1011 }
+	bbox = { 1324 984 1375 1029 }
+	area = 1560
+	cultures = { GHA = 0.125 }
+}
+province = {
+	id = 33
+	name = "Lorena"
+	owner = TOR
+	terrain = hills
+	dev = 2
+	coastal = no
+	center = { 1453 1037 }
+	bbox = { 1426 1008 1479 1061 }
+	area = 1664
+	cultures = { PIR = 0.115 }
+}
+province = {
+	id = 34
+	name = "Ghaum"
+	owner = GHA
+	terrain = plains
+	dev = 3
+	coastal = no
+	center = { 1467 1199 }
+	bbox = { 1442 1184 1499 1217 }
+	area = 960
+}
+province = {
+	id = 35
+	name = "Ghaash"
+	owner = GHA
+	terrain = plains
+	dev = 5
+	coastal = yes
+	center = { 1425 1197 }
+	bbox = { 1386 1162 1455 1233 }
+	area = 2632
+	cultures = { OTO = 0.341 }
+}
+province = {
+	id = 36
+	name = "Ghal"
+	owner = GHA
+	terrain = farmland
+	dev = 13
+	coastal = yes
+	center = { 1405 1153 }
+	bbox = { 1372 1122 1447 1189 }
+	area = 3336
+}
+province = {
+	id = 37
+	name = "Baledd"
+	owner = GHA
+	terrain = forest
+	dev = 5
+	coastal = yes
+	center = { 1479 1245 }
+	bbox = { 1438 1206 1505 1279 }
+	area = 2908
+	cultures = { OTO = 0.4 }
+}
+province = {
+	id = 38
+	name = "South Athum"
+	owner = GHA
+	terrain = farmland
+	dev = 6
+	coastal = yes
+	center = { 1399 1051 }
+	bbox = { 1364 1022 1437 1081 }
+	area = 2604
+	cultures = { TOR = 0.97 }
+}
+province = {
+	id = 39
+	name = "Kelul"
+	owner = GHA
+	terrain = hills
+	dev = 8
+	coastal = yes
+	center = { 1423 1097 }
+	bbox = { 1368 1050 1463 1131 }
+	area = 4900
+	cultures = { TOR = 0.423 OTO = 0.261 }
+}
+province = {
+	id = 40
+	name = "Mirash"
+	owner = GHA
+	terrain = plains
+	dev = 2
+	coastal = yes
+	center = { 1435 1237 }
+	bbox = { 1414 1214 1457 1267 }
+	area = 964
+	cultures = { OTO = 0.237 }
+}
+province = {
+	id = 41
+	name = "Kelash"
+	owner = GHA
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 1473 1163 }
+	bbox = { 1442 1046 1527 1209 }
+	area = 5620
+	cultures = { PIR = 0.334 }
+}
+province = {
+	id = 42
+	name = "Mikulov"
+	owner = PIR
+	terrain = hills
+	dev = 4
+	coastal = no
+	center = { 1537 1101 }
+	bbox = { 1512 1070 1561 1141 }
+	area = 1940
+}
+province = {
+	id = 43
+	name = "Bashinvar"
+	owner = PIR
+	terrain = farmland
+	dev = 13
+	coastal = no
+	center = { 1715 1073 }
+	bbox = { 1680 1048 1747 1103 }
+	area = 2584
+	cultures = { DRI = 0.224 }
+}
+province = {
+	id = 44
+	name = "Malustina"
+	owner = PIR
+	terrain = farmland
+	dev = 6
+	coastal = no
+	center = { 1553 1057 }
+	bbox = { 1488 1016 1583 1081 }
+	area = 3208
+}
+province = {
+	id = 45
+	name = "Lunon"
+	owner = PIR
+	terrain = plains
+	dev = 4
+	coastal = no
+	center = { 1717 1123 }
+	bbox = { 1682 1088 1745 1147 }
+	area = 2404
+}
+province = {
+	id = 46
+	name = "Gorin"
+	owner = PIR
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 1573 1155 }
+	bbox = { 1534 1122 1619 1173 }
+	area = 2288
+}
+province = {
+	id = 47
+	name = "Var"
+	owner = PIR
+	terrain = hills
+	dev = 3
+	coastal = no
+	center = { 1587 1101 }
+	bbox = { 1542 1056 1639 1137 }
+	area = 4848
+}
+province = {
+	id = 48
+	name = "Solin"
+	owner = PIR
+	terrain = forest
+	dev = 3
+	coastal = no
+	center = { 1487 1127 }
+	bbox = { 1464 1074 1545 1161 }
+	area = 3020
+}
+province = {
+	id = 49
+	name = "Fenia"
+	owner = PIR
+	terrain = plains
+	dev = 7
+	coastal = no
+	center = { 1659 1091 }
+	bbox = { 1626 1054 1689 1133 }
+	area = 3688
+	cultures = { DRI = 0.14 }
+}
+province = {
+	id = 50
+	name = "Lunin"
+	owner = PIR
+	terrain = farmland
+	dev = 3
+	coastal = no
+	center = { 1495 1059 }
+	bbox = { 1476 1034 1511 1079 }
+	area = 972
+}
+province = {
+	id = 51
+	name = "East Plesovo"
+	owner = TAN
+	terrain = plains
+	dev = 4
+	coastal = no
+	center = { 2585 839 }
+	bbox = { 2534 792 2633 911 }
+	area = 6400
+}
+province = {
+	id = 52
+	name = "New Mirec"
+	owner = TAN
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 2469 927 }
+	bbox = { 2420 880 2525 961 }
+	area = 4992
+}
+province = {
+	id = 53
+	name = "Stenin"
+	owner = TAN
+	terrain = farmland
+	dev = 10
+	coastal = no
+	center = { 2445 845 }
+	bbox = { 2384 776 2499 895 }
+	area = 7588
+}
+province = {
+	id = 54
+	name = "North Dubin"
+	owner = TAN
+	terrain = farmland
+	dev = 11
+	coastal = no
+	center = { 1971 803 }
+	bbox = { 1896 712 2011 867 }
+	area = 8568
+}
+province = {
+	id = 55
+	name = "Plesin"
+	owner = TAN
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 1895 1071 }
+	bbox = { 1818 1024 2055 1129 }
+	area = 12584
+	cultures = { KAV = 0.429 }
+}
+province = {
+	id = 56
+	name = "Radava"
+	owner = TAN
+	terrain = hills
+	dev = 4
+	coastal = no
+	center = { 2157 945 }
+	bbox = { 2062 896 2225 1009 }
+	area = 12184
+}
+province = {
+	id = 57
+	name = "Sarin"
+	owner = TAN
+	terrain = farmland
+	dev = 19
+	coastal = no
+	center = { 2061 809 }
+	bbox = { 2006 756 2127 857 }
+	area = 7512
+}
+province = {
+	id = 58
+	name = "Radograd"
+	owner = TAN
+	terrain = forest
+	dev = 5
+	coastal = yes
+	center = { 2637 887 }
+	bbox = { 2580 848 2691 917 }
+	area = 5360
+}
+province = {
+	id = 59
+	name = "Gradin"
+	owner = TAN
+	terrain = plains
+	dev = 5
+	coastal = yes
+	center = { 2625 763 }
+	bbox = { 2570 708 2687 815 }
+	area = 7004
+}
+province = {
+	id = 60
+	name = "Tarnica"
+	owner = TAN
+	terrain = hills
+	dev = 12
+	coastal = no
+	center = { 1977 999 }
+	bbox = { 1902 918 2079 1067 }
+	area = 18316
+}
+province = {
+	id = 61
+	name = "Volec"
+	owner = TAN
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 2547 969 }
+	bbox = { 2478 908 2593 1023 }
+	area = 6908
+}
+province = {
+	id = 62
+	name = "North Krasograd"
+	owner = TAN
+	terrain = forest
+	dev = 7
+	coastal = no
+	center = { 2173 867 }
+	bbox = { 2118 818 2231 909 }
+	area = 6196
+}
+province = {
+	id = 63
+	name = "Krasor"
+	owner = TAN
+	terrain = plains
+	dev = 9
+	coastal = yes
+	center = { 2617 941 }
+	bbox = { 2560 908 2695 1005 }
+	area = 6348
+}
+province = {
+	id = 64
+	name = "North Zelsk"
+	owner = TAN
+	terrain = farmland
+	dev = 8
+	coastal = no
+	center = { 2153 797 }
+	bbox = { 2100 766 2193 837 }
+	area = 4084
+}
+province = {
+	id = 65
+	name = "Tarnina"
+	owner = TAN
+	terrain = hills
+	dev = 2
+	coastal = no
+	center = { 2607 1025 }
+	bbox = { 2560 966 2651 1061 }
+	area = 5340
+}
+province = {
+	id = 66
+	name = "Upper Dubograd"
+	owner = TAN
+	terrain = forest
+	dev = 4
+	coastal = yes
+	center = { 2651 829 }
+	bbox = { 2618 770 2679 851 }
+	area = 2560
+}
+province = {
+	id = 67
+	name = "Plesava"
+	owner = TAN
+	terrain = forest
+	dev = 4
+	coastal = no
+	center = { 2225 811 }
+	bbox = { 2174 774 2309 847 }
+	area = 5692
+}
+province = {
+	id = 68
+	name = "Mirsk"
+	owner = TAN
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 2517 871 }
+	bbox = { 2456 810 2561 923 }
+	area = 6888
+}
+province = {
+	id = 69
+	name = "Krasovo"
+	owner = TAN
+	terrain = forest
+	dev = 4
+	coastal = no
+	center = { 2533 793 }
+	bbox = { 2492 738 2591 821 }
+	area = 4176
+}
+province = {
+	id = 70
+	name = "Krasograd"
+	owner = TAN
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 2297 971 }
+	bbox = { 2222 918 2349 1007 }
+	area = 7264
+}
+province = {
+	id = 71
+	name = "Tarnsk"
+	owner = TAN
+	terrain = farmland
+	dev = 10
+	coastal = no
+	center = { 2369 917 }
+	bbox = { 2316 866 2439 975 }
+	area = 8160
+}
+province = {
+	id = 72
+	name = "Dubina"
+	owner = TAN
+	terrain = farmland
+	dev = 6
+	coastal = no
+	center = { 2023 749 }
+	bbox = { 1974 708 2073 787 }
+	area = 4288
+}
+province = {
+	id = 73
+	name = "Mirica"
+	owner = TAN
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 2407 977 }
+	bbox = { 2348 946 2509 1009 }
+	area = 7028
+}
+province = {
+	id = 74
+	name = "Krasin"
+	owner = TAN
+	terrain = forest
+	dev = 7
+	coastal = no
+	center = { 2313 839 }
+	bbox = { 2248 802 2381 901 }
+	area = 7960
+}
+province = {
+	id = 75
+	name = "North Lubograd"
+	owner = TAN
+	terrain = farmland
+	dev = 11
+	coastal = no
+	center = { 2083 893 }
+	bbox = { 2030 826 2141 965 }
+	area = 9200
+}
+province = {
+	id = 76
+	name = "Zelin"
+	owner = TAN
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 1789 1059 }
+	bbox = { 1738 1014 1839 1105 }
+	area = 6132
+	cultures = { DRI = 0.225 KAV = 0.225 }
+}
+province = {
+	id = 77
+	name = "Dubin"
+	owner = TAN
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 2149 1033 }
+	bbox = { 2044 988 2277 1069 }
+	area = 11416
+}
+province = {
+	id = 78
+	name = "Plesovo"
+	owner = TAN
+	terrain = plains
+	dev = 3
+	coastal = no
+	center = { 2391 851 }
+	bbox = { 2364 818 2405 881 }
+	area = 1380
+}
+province = {
+	id = 79
+	name = "Volograd"
+	owner = TAN
+	terrain = farmland
+	dev = 6
+	coastal = yes
+	center = { 2679 725 }
+	bbox = { 2650 688 2707 745 }
+	area = 1828
+}
+province = {
+	id = 80
+	name = "Radina"
+	owner = TAN
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 1877 995 }
+	bbox = { 1820 898 1969 1035 }
+	area = 8528
+}
+province = {
+	id = 81
+	name = "Gradsk"
+	owner = TAN
+	terrain = farmland
+	dev = 6
+	coastal = no
+	center = { 2601 697 }
+	bbox = { 2560 674 2657 743 }
+	area = 3728
+}
+province = {
+	id = 82
+	name = "Stenograd"
+	owner = TAN
+	terrain = forest
+	dev = 5
+	coastal = no
+	center = { 2253 907 }
+	bbox = { 2198 842 2321 973 }
+	area = 8456
+}
+province = {
+	id = 83
+	name = "Old Volsk"
+	owner = TAN
+	terrain = forest
+	dev = 3
+	coastal = yes
+	center = { 2667 1029 }
+	bbox = { 2636 980 2697 1067 }
+	area = 3152
+}
+province = {
+	id = 84
+	name = "Bogica"
+	owner = TAN
+	terrain = hills
+	dev = 7
+	coastal = no
+	center = { 1997 877 }
+	bbox = { 1884 822 2053 949 }
+	area = 11336
+}
+province = {
+	id = 85
+	name = "Saran"
+	owner = TAG
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 2401 545 }
+	bbox = { 2366 490 2455 575 }
+	area = 4328
+}
+province = {
+	id = 86
+	name = "Ilkum"
+	owner = TAG
+	terrain = forest
+	dev = 4
+	coastal = no
+	center = { 2491 541 }
+	bbox = { 2428 512 2535 571 }
+	area = 3980
+}
+province = {
+	id = 87
+	name = "Kurina"
+	owner = TAG
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 2345 649 }
+	bbox = { 2314 584 2379 687 }
+	area = 3316
+}
+province = {
+	id = 88
+	name = "Ilkek"
+	owner = TAG
+	terrain = farmland
+	dev = 7
+	coastal = no
+	center = { 1963 649 }
+	bbox = { 1912 604 2027 717 }
+	area = 5072
+}
+province = {
+	id = 89
+	name = "Upper Beloz"
+	owner = TAG
+	terrain = hills
+	dev = 12
+	coastal = no
+	center = { 2271 473 }
+	bbox = { 2138 422 2403 545 }
+	area = 15712
+}
+province = {
+	id = 90
+	name = "Belir"
+	owner = TAG
+	terrain = hills
+	dev = 9
+	coastal = no
+	center = { 2283 679 }
+	bbox = { 2230 574 2339 739 }
+	area = 10008
+}
+province = {
+	id = 91
+	name = "Saroz"
+	owner = TAG
+	terrain = mountains
+	dev = 6
+	coastal = no
+	center = { 2257 375 }
+	bbox = { 2142 270 2373 437 }
+	area = 23372
+}
+province = {
+	id = 92
+	name = "Ilkar"
+	owner = TAG
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 2241 611 }
+	bbox = { 2206 578 2295 655 }
+	area = 4188
+}
+province = {
+	id = 93
+	name = "Targabad"
+	owner = TAG
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 2353 503 }
+	bbox = { 2300 452 2417 549 }
+	area = 7128
+}
+province = {
+	id = 94
+	name = "Meshar"
+	owner = TAG
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 1999 567 }
+	bbox = { 1952 516 2043 607 }
+	area = 5320
+}
+province = {
+	id = 95
+	name = "Dovova"
+	owner = TAG
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 2193 325 }
+	bbox = { 2166 284 2213 353 }
+	area = 1672
+}
+province = {
+	id = 96
+	name = "Khemina"
+	owner = TAG
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 2117 719 }
+	bbox = { 2036 544 2189 777 }
+	area = 17608
+}
+province = {
+	id = 97
+	name = "Meshoz"
+	owner = TAG
+	terrain = plains
+	dev = 5
+	coastal = no
+	center = { 2539 607 }
+	bbox = { 2480 570 2577 653 }
+	area = 5172
+}
+province = {
+	id = 98
+	name = "Tashar"
+	owner = TAG
+	terrain = farmland
+	dev = 8
+	coastal = no
+	center = { 2513 745 }
+	bbox = { 2464 706 2561 777 }
+	area = 4328
+}
+province = {
+	id = 99
+	name = "Meshina"
+	owner = TAG
+	terrain = hills
+	dev = 4
+	coastal = no
+	center = { 2553 683 }
+	bbox = { 2510 638 2585 735 }
+	area = 4736
+}
+province = {
+	id = 100
+	name = "Sarek"
+	owner = TAG
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 2273 241 }
+	bbox = { 2148 210 2361 345 }
+	area = 12728
+}
+province = {
+	id = 101
+	name = "Ilkoz"
+	owner = TAG
+	terrain = farmland
+	dev = 6
+	coastal = no
+	center = { 2435 773 }
+	bbox = { 2390 722 2485 815 }
+	area = 5268
+}
+province = {
+	id = 102
+	name = "Meshir"
+	owner = TAG
+	terrain = mountains
+	dev = 4
+	coastal = no
+	center = { 2143 351 }
+	bbox = { 2090 248 2183 413 }
+	area = 8140
+}
+province = {
+	id = 103
+	name = "Sarina"
+	owner = TAG
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 2067 509 }
+	bbox = { 1998 382 2139 571 }
+	area = 11828
+}
+province = {
+	id = 104
+	name = "Kurum"
+	owner = TAG
+	terrain = farmland
+	dev = 8
+	coastal = no
+	center = { 2353 723 }
+	bbox = { 2306 670 2397 779 }
+	area = 5812
+}
+province = {
+	id = 105
+	name = "Dovina"
+	owner = TAG
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 2397 615 }
+	bbox = { 2336 544 2487 687 }
+	area = 9648
+}
+province = {
+	id = 106
+	name = "Ilkir"
+	owner = TAG
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 2457 497 }
+	bbox = { 2428 486 2507 531 }
+	area = 900
+}
+province = {
+	id = 107
+	name = "Kurek"
+	owner = TAG
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 2481 675 }
+	bbox = { 2434 624 2525 723 }
+	area = 5368
+}
+province = {
+	id = 108
+	name = "Sarabad"
+	owner = TAG
+	terrain = forest
+	dev = 4
+	coastal = no
+	center = { 2291 763 }
+	bbox = { 2244 718 2333 803 }
+	area = 5284
+}
+province = {
+	id = 109
+	name = "Tashek"
+	owner = TAG
+	terrain = plains
+	dev = 4
+	coastal = no
+	center = { 2425 707 }
+	bbox = { 2372 664 2457 751 }
+	area = 4584
+}
+province = {
+	id = 110
+	name = "Ilkova"
+	owner = TAG
+	terrain = hills
+	dev = 4
+	coastal = no
+	center = { 2055 363 }
+	bbox = { 1976 260 2143 439 }
+	area = 13560
+}
+province = {
+	id = 111
+	name = "South Tashabad"
+	owner = TAG
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 2413 399 }
+	bbox = { 2322 316 2511 513 }
+	area = 13280
+}
+province = {
+	id = 112
+	name = "New Tashir"
+	owner = TAG
+	terrain = forest
+	dev = 2
+	coastal = no
+	center = { 2475 605 }
+	bbox = { 2430 554 2511 639 }
+	area = 3688
+}
+province = {
+	id = 113
+	name = "Targov"
+	owner = TAG
+	terrain = farmland
+	dev = 19
+	coastal = no
+	center = { 2033 673 }
+	bbox = { 1984 610 2081 733 }
+	area = 8772
+}
+province = {
+	id = 114
+	name = "Dovar"
+	owner = TAG
+	terrain = mountains
+	dev = 9
+	coastal = no
+	center = { 2223 543 }
+	bbox = { 2094 448 2359 607 }
+	area = 20164
+}
+province = {
+	id = 115
+	name = "Targum"
+	owner = TAG
+	terrain = hills
+	dev = 4
+	coastal = no
+	center = { 2199 673 }
+	bbox = { 2146 598 2243 743 }
+	area = 8652
+}
+province = {
+	id = 116
+	name = "Belina"
+	owner = TAG
+	terrain = farmland
+	dev = 9
+	coastal = no
+	center = { 2377 797 }
+	bbox = { 2330 752 2405 819 }
+	area = 3544
+}
+province = {
+	id = 117
+	name = "Dovir"
+	owner = TAG
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 2051 601 }
+	bbox = { 2024 566 2103 655 }
+	area = 2676
+}
+province = {
+	id = 118
+	name = "New Kurek"
+	owner = TAG
+	terrain = forest
+	dev = 3
+	coastal = no
+	center = { 2221 753 }
+	bbox = { 2162 706 2247 775 }
+	area = 3536
+}
+province = {
+	id = 119
+	name = "Ulvheim"
+	owner = BOR
+	terrain = hills
+	dev = 4
+	coastal = no
+	center = { 1939 441 }
+	bbox = { 1898 364 2011 503 }
+	area = 8308
+}
+province = {
+	id = 120
+	name = "Askvik"
+	owner = BOR
+	terrain = farmland
+	dev = 6
+	coastal = no
+	center = { 1863 571 }
+	bbox = { 1792 538 1897 603 }
+	area = 4292
+}
+province = {
+	id = 121
+	name = "Ulvby"
+	owner = BOR
+	terrain = hills
+	dev = 3
+	coastal = no
+	center = { 1745 333 }
+	bbox = { 1702 288 1797 375 }
+	area = 4064
+}
+province = {
+	id = 122
+	name = "Borvik"
+	owner = BOR
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 1895 415 }
+	bbox = { 1872 364 1931 461 }
+	area = 2772
+}
+province = {
+	id = 123
+	name = "Torka"
+	owner = BOR
+	terrain = hills
+	dev = 3
+	coastal = no
+	center = { 1859 311 }
+	bbox = { 1798 272 1881 345 }
+	area = 3708
+}
+province = {
+	id = 124
+	name = "Hrodvik"
+	owner = BOR
+	terrain = farmland
+	dev = 4
+	coastal = no
+	center = { 1759 293 }
+	bbox = { 1734 286 1775 311 }
+	area = 396
+}
+province = {
+	id = 125
+	name = "Hrodheim"
+	owner = BOR
+	terrain = farmland
+	dev = 4
+	coastal = no
+	center = { 1727 425 }
+	bbox = { 1714 404 1745 461 }
+	area = 712
+}
+province = {
+	id = 126
+	name = "Old Ulvvik"
+	owner = BOR
+	terrain = plains
+	dev = 4
+	coastal = no
+	center = { 1771 559 }
+	bbox = { 1726 524 1805 577 }
+	area = 2424
+}
+province = {
+	id = 127
+	name = "Torheim"
+	owner = BOR
+	terrain = hills
+	dev = 4
+	coastal = no
+	center = { 2003 469 }
+	bbox = { 1956 414 2055 519 }
+	area = 6296
+}
+province = {
+	id = 128
+	name = "Grimstad"
+	owner = BOR
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 1929 539 }
+	bbox = { 1888 486 1991 607 }
+	area = 7132
+}
+province = {
+	id = 129
+	name = "New Borund"
+	owner = BOR
+	terrain = farmland
+	dev = 10
+	coastal = no
+	center = { 1685 419 }
+	bbox = { 1624 372 1741 481 }
+	area = 7676
+}
+province = {
+	id = 130
+	name = "North Borheim"
+	owner = BOR
+	terrain = hills
+	dev = 2
+	coastal = no
+	center = { 1683 361 }
+	bbox = { 1628 318 1715 391 }
+	area = 3660
+}
+province = {
+	id = 131
+	name = "Borheim"
+	owner = BOR
+	terrain = farmland
+	dev = 17
+	coastal = no
+	center = { 1817 267 }
+	bbox = { 1736 230 1881 321 }
+	area = 6368
+}
+province = {
+	id = 132
+	name = "Hrodby"
+	owner = BOR
+	terrain = plains
+	dev = 4
+	coastal = no
+	center = { 1795 479 }
+	bbox = { 1758 442 1845 553 }
+	area = 4608
+}
+province = {
+	id = 133
+	name = "New Askstad"
+	owner = BOR
+	terrain = farmland
+	dev = 10
+	coastal = no
+	center = { 1727 493 }
+	bbox = { 1692 438 1771 545 }
+	area = 5560
+}
+province = {
+	id = 134
+	name = "Ulvvik"
+	owner = BOR
+	terrain = forest
+	dev = 5
+	coastal = no
+	center = { 1779 419 }
+	bbox = { 1730 382 1845 457 }
+	area = 6208
+}
+province = {
+	id = 135
+	name = "Lower Borka"
+	owner = BOR
+	terrain = hills
+	dev = 7
+	coastal = no
+	center = { 1861 501 }
+	bbox = { 1784 438 1901 557 }
+	area = 8016
+}
+province = {
+	id = 136
+	name = "Ulvstad"
+	owner = BOR
+	terrain = hills
+	dev = 1
+	coastal = no
+	center = { 1803 361 }
+	bbox = { 1716 322 1847 403 }
+	area = 4936
+}
+province = {
+	id = 137
+	name = "Borund"
+	owner = BOR
+	terrain = farmland
+	dev = 8
+	coastal = no
+	center = { 1681 535 }
+	bbox = { 1634 486 1735 577 }
+	area = 4860
+}
+province = {
+	id = 138
+	name = "Old Ulvstad"
+	owner = BOR
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 1861 377 }
+	bbox = { 1826 332 1915 437 }
+	area = 5352
+}
+province = {
+	id = 139
+	name = "Grimheim"
+	owner = BOR
+	terrain = farmland
+	dev = 7
+	coastal = no
+	center = { 1677 471 }
+	bbox = { 1630 450 1693 525 }
+	area = 2732
+}
+province = {
+	id = 140
+	name = "New Ithith"
+	owner = OSE
+	terrain = farmland
+	dev = 5
+	coastal = yes
+	center = { 1407 353 }
+	bbox = { 1374 328 1455 395 }
+	area = 2552
+}
+province = {
+	id = 141
+	name = "Lower Osith"
+	owner = OSE
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 1453 493 }
+	bbox = { 1404 470 1493 511 }
+	area = 2492
+}
+province = {
+	id = 142
+	name = "Osmor"
+	owner = OSE
+	terrain = farmland
+	dev = 10
+	coastal = yes
+	center = { 1433 233 }
+	bbox = { 1386 194 1469 289 }
+	area = 4724
+}
+province = {
+	id = 143
+	name = "Osan"
+	owner = OSE
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 1601 395 }
+	bbox = { 1534 352 1651 441 }
+	area = 4988
+}
+province = {
+	id = 144
+	name = "Lirmor"
+	owner = OSE
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 1631 323 }
+	bbox = { 1618 292 1639 347 }
+	area = 336
+}
+province = {
+	id = 145
+	name = "Celeria"
+	owner = OSE
+	terrain = hills
+	dev = 3
+	coastal = yes
+	center = { 1371 311 }
+	bbox = { 1328 270 1427 377 }
+	area = 6940
+}
+province = {
+	id = 146
+	name = "Ithora"
+	owner = OSE
+	terrain = forest
+	dev = 2
+	coastal = yes
+	center = { 1335 407 }
+	bbox = { 1284 384 1377 429 }
+	area = 1600
+}
+province = {
+	id = 147
+	name = "Marmor"
+	owner = OSE
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 1641 257 }
+	bbox = { 1636 244 1643 269 }
+	area = 172
+}
+province = {
+	id = 148
+	name = "Marwen"
+	owner = OSE
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 1579 331 }
+	bbox = { 1514 264 1639 387 }
+	area = 9164
+}
+province = {
+	id = 149
+	name = "Ithmor"
+	owner = OSE
+	terrain = hills
+	dev = 3
+	coastal = yes
+	center = { 1311 315 }
+	bbox = { 1288 272 1339 357 }
+	area = 2892
+}
+province = {
+	id = 150
+	name = "Aelan"
+	owner = OSE
+	terrain = farmland
+	dev = 11
+	coastal = no
+	center = { 1667 295 }
+	bbox = { 1620 242 1733 369 }
+	area = 6860
+}
+province = {
+	id = 151
+	name = "Lirith"
+	owner = OSE
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 1461 325 }
+	bbox = { 1418 272 1535 391 }
+	area = 8436
+}
+province = {
+	id = 152
+	name = "West Osora"
+	owner = OSE
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 1509 337 }
+	bbox = { 1498 314 1535 361 }
+	area = 872
+}
+province = {
+	id = 153
+	name = "Aelith"
+	owner = OSE
+	terrain = plains
+	dev = 4
+	coastal = yes
+	center = { 1359 459 }
+	bbox = { 1324 426 1389 483 }
+	area = 2176
+}
+province = {
+	id = 154
+	name = "Ithith"
+	owner = OSE
+	terrain = hills
+	dev = 13
+	coastal = yes
+	center = { 1439 429 }
+	bbox = { 1344 372 1545 495 }
+	area = 14868
+}
+province = {
+	id = 155
+	name = "Itheria"
+	owner = OSE
+	terrain = hills
+	dev = 6
+	coastal = yes
+	center = { 1717 243 }
+	bbox = { 1664 198 1759 289 }
+	area = 4300
+}
+province = {
+	id = 156
+	name = "Lirwen"
+	owner = OSE
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 1581 461 }
+	bbox = { 1488 410 1629 511 }
+	area = 7912
+}
+province = {
+	id = 157
+	name = "Aelwen"
+	owner = OSE
+	terrain = forest
+	dev = 5
+	coastal = yes
+	center = { 1613 211 }
+	bbox = { 1578 172 1669 265 }
+	area = 3380
+}
+province = {
+	id = 158
+	name = "Oserin"
+	owner = OSE
+	terrain = plains
+	dev = 17
+	coastal = yes
+	center = { 1545 209 }
+	bbox = { 1496 172 1633 277 }
+	area = 8376
+}
+province = {
+	id = 159
+	name = "Osith"
+	owner = OSE
+	terrain = mountains
+	dev = 6
+	coastal = yes
+	center = { 1499 259 }
+	bbox = { 1458 214 1585 307 }
+	area = 6052
+}
+province = {
+	id = 160
+	name = "Melium"
+	owner = OTO
+	terrain = forest
+	dev = 8
+	coastal = yes
+	center = { 2631 1213 }
+	bbox = { 2562 1142 2687 1303 }
+	area = 11640
+}
+province = {
+	id = 161
+	name = "Eskane"
+	owner = OTO
+	terrain = plains
+	dev = 4
+	coastal = no
+	center = { 2259 1229 }
+	bbox = { 2202 1174 2303 1297 }
+	area = 5764
+	cultures = { TAN = 0.738 }
+}
+province = {
+	id = 162
+	name = "Cankadar"
+	owner = OTO
+	terrain = farmland
+	dev = 14
+	coastal = yes
+	center = { 2261 1319 }
+	bbox = { 2224 1286 2301 1347 }
+	area = 3320
+}
+province = {
+	id = 163
+	name = "East Belona"
+	owner = OTO
+	terrain = farmland
+	dev = 14
+	coastal = yes
+	center = { 2425 1229 }
+	bbox = { 2366 1178 2483 1305 }
+	area = 10632
+}
+province = {
+	id = 164
+	name = "Tarona"
+	owner = OTO
+	terrain = farmland
+	dev = 4
+	coastal = no
+	center = { 2417 1175 }
+	bbox = { 2386 1160 2449 1183 }
+	area = 804
+}
+province = {
+	id = 165
+	name = "Karent"
+	owner = OTO
+	terrain = farmland
+	dev = 6
+	coastal = no
+	center = { 2495 1171 }
+	bbox = { 2438 1132 2527 1217 }
+	area = 2388
+}
+province = {
+	id = 166
+	name = "West Eskorum"
+	owner = OTO
+	terrain = forest
+	dev = 7
+	coastal = yes
+	center = { 2331 1249 }
+	bbox = { 2238 1188 2379 1319 }
+	area = 9648
+	cultures = { TAN = 0.291 }
+}
+province = {
+	id = 167
+	name = "Melorum"
+	owner = OTO
+	terrain = hills
+	dev = 1
+	coastal = no
+	center = { 2417 1045 }
+	bbox = { 2344 996 2481 1105 }
+	area = 9404
+	cultures = { TAN = 0.823 }
+}
+province = {
+	id = 168
+	name = "Karorum"
+	owner = OTO
+	terrain = plains
+	dev = 7
+	coastal = no
+	center = { 2203 1191 }
+	bbox = { 2152 1130 2265 1253 }
+	area = 6968
+	cultures = { TAN = 0.311 }
+}
+province = {
+	id = 169
+	name = "Sarorum"
+	owner = OTO
+	terrain = farmland
+	dev = 8
+	coastal = no
+	center = { 2265 1173 }
+	bbox = { 2182 1110 2305 1191 }
+	area = 4520
+}
+province = {
+	id = 170
+	name = "Eskessa"
+	owner = OTO
+	terrain = farmland
+	dev = 4
+	coastal = no
+	center = { 2315 1105 }
+	bbox = { 2282 1080 2341 1123 }
+	area = 832
+}
+province = {
+	id = 171
+	name = "Ixoara"
+	owner = OTO
+	terrain = farmland
+	dev = 10
+	coastal = no
+	center = { 1647 1359 }
+	bbox = { 1598 1304 1689 1415 }
+	area = 6516
+	cultures = { GHA = 0.363 }
+}
+province = {
+	id = 172
+	name = "Karol"
+	owner = OTO
+	terrain = plains
+	dev = 6
+	coastal = no
+	center = { 1871 1423 }
+	bbox = { 1818 1378 1929 1467 }
+	area = 7068
+}
+province = {
+	id = 173
+	name = "Lower Horent"
+	owner = OTO
+	terrain = farmland
+	dev = 4
+	coastal = no
+	center = { 2177 1107 }
+	bbox = { 2134 1094 2217 1123 }
+	area = 1108
+	cultures = { TAN = 0.628 }
+}
+province = {
+	id = 174
+	name = "Vareon"
+	owner = OTO
+	terrain = forest
+	dev = 3
+	coastal = yes
+	center = { 2421 1397 }
+	bbox = { 2392 1376 2447 1433 }
+	area = 1808
+}
+province = {
+	id = 175
+	name = "North Eskium"
+	owner = OTO
+	terrain = mountains
+	dev = 4
+	coastal = no
+	center = { 1631 1275 }
+	bbox = { 1578 1212 1705 1331 }
+	area = 9452
+	cultures = { GHA = 0.313 }
+}
+province = {
+	id = 176
+	name = "Sareon"
+	owner = OTO
+	terrain = farmland
+	dev = 10
+	coastal = yes
+	center = { 2127 1235 }
+	bbox = { 2064 1184 2485 1275 }
+	area = 7724
+}
+province = {
+	id = 177
+	name = "Otium"
+	owner = OTO
+	terrain = forest
+	dev = 5
+	coastal = yes
+	center = { 2497 1333 }
+	bbox = { 2442 1276 2557 1369 }
+	area = 5280
+}
+province = {
+	id = 178
+	name = "Gumul"
+	owner = OTO
+	terrain = plains
+	dev = 6
+	coastal = yes
+	center = { 1743 1477 }
+	bbox = { 1674 1440 1793 1535 }
+	area = 6872
+	cultures = { GHA = 0.115 }
+}
+province = {
+	id = 179
+	name = "Varol"
+	owner = OTO
+	terrain = plains
+	dev = 4
+	coastal = yes
+	center = { 2025 1445 }
+	bbox = { 1982 1400 2061 1487 }
+	area = 4324
+}
+province = {
+	id = 180
+	name = "Upper Belix"
+	owner = OTO
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 1753 1345 }
+	bbox = { 1686 1298 1819 1403 }
+	area = 6628
+	cultures = { GHA = 0.127 }
+}
+province = {
+	id = 181
+	name = "Horix"
+	owner = OTO
+	terrain = plains
+	dev = 3
+	coastal = no
+	center = { 2471 1093 }
+	bbox = { 2448 1066 2487 1135 }
+	area = 1272
+	cultures = { TAN = 0.44 }
+}
+province = {
+	id = 182
+	name = "Karona"
+	owner = OTO
+	terrain = forest
+	dev = 4
+	coastal = yes
+	center = { 2621 1279 }
+	bbox = { 2580 1258 2649 1325 }
+	area = 2408
+}
+province = {
+	id = 183
+	name = "Tarara"
+	owner = OTO
+	terrain = plains
+	dev = 7
+	coastal = no
+	center = { 1977 1191 }
+	bbox = { 1922 1148 2053 1263 }
+	area = 7292
+	cultures = { KAV = 0.417 }
+}
+province = {
+	id = 184
+	name = "Upper Melium"
+	owner = OTO
+	terrain = farmland
+	dev = 19
+	coastal = no
+	center = { 2017 1271 }
+	bbox = { 1912 1190 2089 1345 }
+	area = 15248
+}
+province = {
+	id = 185
+	name = "New Belona"
+	owner = OTO
+	terrain = farmland
+	dev = 15
+	coastal = yes
+	center = { 1553 1311 }
+	bbox = { 1478 1250 1605 1375 }
+	area = 8444
+	cultures = { GHA = 0.686 }
+}
+province = {
+	id = 186
+	name = "Taria"
+	owner = OTO
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 1555 1219 }
+	bbox = { 1490 1160 1629 1277 }
+	area = 10152
+	cultures = { PIR = 0.441 GHA = 0.33 }
+}
+province = {
+	id = 187
+	name = "Kareon"
+	owner = OTO
+	terrain = plains
+	dev = 8
+	coastal = yes
+	center = { 2563 1301 }
+	bbox = { 2494 1264 2617 1367 }
+	area = 6056
+}
+province = {
+	id = 188
+	name = "Melol"
+	owner = OTO
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 1721 1405 }
+	bbox = { 1650 1348 1837 1481 }
+	area = 12088
+	cultures = { GHA = 0.299 }
+}
+province = {
+	id = 189
+	name = "Melent"
+	owner = OTO
+	terrain = plains
+	dev = 3
+	coastal = yes
+	center = { 2423 1425 }
+	bbox = { 2408 1414 2439 1459 }
+	area = 924
+}
+province = {
+	id = 190
+	name = "Tarix"
+	owner = OTO
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 1769 1287 }
+	bbox = { 1696 1148 1805 1335 }
+	area = 6768
+	cultures = { KAV = 0.424 }
+}
+province = {
+	id = 191
+	name = "Upper Lumessa"
+	owner = OTO
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 2509 1017 }
+	bbox = { 2468 998 2567 1035 }
+	area = 2468
+	cultures = { TAN = 0.174 }
+}
+province = {
+	id = 192
+	name = "Sofulu"
+	owner = OTO
+	terrain = farmland
+	dev = 17
+	coastal = no
+	center = { 2377 1137 }
+	bbox = { 2280 1052 2493 1181 }
+	area = 13976
+	cultures = { TAN = 0.194 }
+}
+province = {
+	id = 193
+	name = "Horeon"
+	owner = OTO
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 2517 1061 }
+	bbox = { 2472 1024 2585 1153 }
+	area = 8228
+}
+province = {
+	id = 194
+	name = "Eskara"
+	owner = OTO
+	terrain = farmland
+	dev = 10
+	coastal = no
+	center = { 2083 1103 }
+	bbox = { 2036 1058 2147 1159 }
+	area = 7592
+	cultures = { TAN = 0.362 }
+}
+province = {
+	id = 195
+	name = "Malara"
+	owner = OTO
+	terrain = farmland
+	dev = 10
+	coastal = yes
+	center = { 1983 1515 }
+	bbox = { 1916 1474 2029 1557 }
+	area = 6668
+}
+province = {
+	id = 196
+	name = "Ferye"
+	owner = OTO
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 1879 1265 }
+	bbox = { 1786 1224 1933 1325 }
+	area = 8864
+	cultures = { KAV = 0.45 }
+}
+province = {
+	id = 197
+	name = "Karorum"
+	owner = OTO
+	terrain = plains
+	dev = 8
+	coastal = yes
+	center = { 1577 1389 }
+	bbox = { 1528 1354 1619 1437 }
+	area = 4432
+	cultures = { GHA = 0.351 }
+}
+province = {
+	id = 198
+	name = "Belessa"
+	owner = OTO
+	terrain = plains
+	dev = 7
+	coastal = yes
+	center = { 1889 1507 }
+	bbox = { 1848 1460 1923 1569 }
+	area = 5336
+}
+province = {
+	id = 199
+	name = "Peylan"
+	owner = OTO
+	terrain = farmland
+	dev = 16
+	coastal = yes
+	center = { 1961 1359 }
+	bbox = { 1908 1306 2049 1405 }
+	area = 9340
+}
+province = {
+	id = 200
+	name = "Belium"
+	owner = OTO
+	terrain = hills
+	dev = 3
+	coastal = no
+	center = { 1871 1341 }
+	bbox = { 1782 1296 1919 1397 }
+	area = 9520
+	cultures = { KAV = 0.137 }
+}
+province = {
+	id = 201
+	name = "New Lumium"
+	owner = OTO
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 2625 1083 }
+	bbox = { 2606 1064 2649 1093 }
+	area = 940
+}
+province = {
+	id = 202
+	name = "Lower Eskix"
+	owner = OTO
+	terrain = hills
+	dev = 4
+	coastal = yes
+	center = { 2733 1133 }
+	bbox = { 2686 1094 2775 1167 }
+	area = 4076
+}
+province = {
+	id = 203
+	name = "Palia"
+	owner = OTO
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 2283 1029 }
+	bbox = { 2244 1008 2323 1077 }
+	area = 3108
+	cultures = { TAN = 0.825 }
+}
+province = {
+	id = 204
+	name = "Old Taressa"
+	owner = OTO
+	terrain = hills
+	dev = 7
+	coastal = no
+	center = { 2121 1165 }
+	bbox = { 2040 1114 2187 1201 }
+	area = 7996
+}
+province = {
+	id = 205
+	name = "Sarix"
+	owner = OTO
+	terrain = hills
+	dev = 5
+	coastal = yes
+	center = { 2731 1195 }
+	bbox = { 2676 1142 2779 1269 }
+	area = 7428
+}
+province = {
+	id = 206
+	name = "West Lumessa"
+	owner = OTO
+	terrain = forest
+	dev = 4
+	coastal = yes
+	center = { 2061 1513 }
+	bbox = { 2020 1478 2109 1553 }
+	area = 4412
+}
+province = {
+	id = 207
+	name = "Palice"
+	owner = OTO
+	terrain = farmland
+	dev = 10
+	coastal = no
+	center = { 2231 1079 }
+	bbox = { 2130 1032 2337 1117 }
+	area = 9528
+	cultures = { TAN = 0.408 }
+}
+province = {
+	id = 208
+	name = "Serice"
+	owner = OTO
+	terrain = farmland
+	dev = 10
+	coastal = yes
+	center = { 2113 1309 }
+	bbox = { 2034 1272 2157 1361 }
+	area = 6936
+}
+province = {
+	id = 209
+	name = "Ixoorum"
+	owner = OTO
+	terrain = forest
+	dev = 7
+	coastal = yes
+	center = { 2189 1301 }
+	bbox = { 2148 1252 2233 1355 }
+	area = 5984
+}
+province = {
+	id = 210
+	name = "Varix"
+	owner = OTO
+	terrain = farmland
+	dev = 4
+	coastal = no
+	center = { 2355 1185 }
+	bbox = { 2300 1172 2385 1195 }
+	area = 1196
+}
+province = {
+	id = 211
+	name = "Sarane"
+	owner = OTO
+	terrain = plains
+	dev = 7
+	coastal = yes
+	center = { 1667 1459 }
+	bbox = { 1610 1410 1717 1511 }
+	area = 6356
+	cultures = { GHA = 0.863 }
+}
+province = {
+	id = 212
+	name = "Oteon"
+	owner = OTO
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 1685 1223 }
+	bbox = { 1630 1168 1745 1307 }
+	area = 6432
+	cultures = { KAV = 0.425 PIR = 0.114 }
+}
+province = {
+	id = 213
+	name = "Lumane"
+	owner = OTO
+	terrain = hills
+	dev = 4
+	coastal = no
+	center = { 2569 1141 }
+	bbox = { 2506 1058 2647 1189 }
+	area = 9700
+	cultures = { TAN = 0.314 }
+}
+province = {
+	id = 214
+	name = "Lumona"
+	owner = OTO
+	terrain = forest
+	dev = 4
+	coastal = yes
+	center = { 2527 1229 }
+	bbox = { 2476 1170 2589 1275 }
+	area = 8044
+}
+province = {
+	id = 215
+	name = "West Ixool"
+	owner = OTO
+	terrain = plains
+	dev = 4
+	coastal = yes
+	center = { 2457 1431 }
+	bbox = { 2434 1410 2477 1459 }
+	area = 1568
+}
+province = {
+	id = 216
+	name = "Tarent"
+	owner = OTO
+	terrain = hills
+	dev = 6
+	coastal = yes
+	center = { 2675 1097 }
+	bbox = { 2606 1042 2747 1145 }
+	area = 7508
+}
+province = {
+	id = 217
+	name = "Sarium"
+	owner = OTO
+	terrain = forest
+	dev = 4
+	coastal = yes
+	center = { 2689 1245 }
+	bbox = { 2664 1210 2719 1285 }
+	area = 2132
+}
+province = {
+	id = 218
+	name = "Eskol"
+	owner = OTO
+	terrain = plains
+	dev = 4
+	coastal = no
+	center = { 1957 1441 }
+	bbox = { 1908 1404 1999 1481 }
+	area = 5548
+}
+province = {
+	id = 219
+	name = "Upper Ixoia"
+	owner = OTO
+	terrain = plains
+	dev = 6
+	coastal = yes
+	center = { 1823 1513 }
+	bbox = { 1776 1452 1869 1561 }
+	area = 5800
+}
+province = {
+	id = 220
+	name = "Melix"
+	owner = OTO
+	terrain = mountains
+	dev = 3
+	coastal = no
+	center = { 2331 1031 }
+	bbox = { 2304 1006 2381 1083 }
+	area = 3656
+	cultures = { TAN = 0.772 }
+}
+province = {
+	id = 221
+	name = "Ostenz"
+	owner = KAV
+	terrain = hills
+	dev = 6
+	coastal = no
+	center = { 2023 1123 }
+	bbox = { 1976 1078 2049 1155 }
+	area = 3692
+}
+province = {
+	id = 222
+	name = "Ustina"
+	owner = KAV
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 1801 1117 }
+	bbox = { 1756 1092 1875 1157 }
+	area = 4868
+	cultures = { TAN = 0.199 }
+}
+province = {
+	id = 223
+	name = "Dorar"
+	owner = KAV
+	terrain = mountains
+	dev = 1
+	coastal = no
+	center = { 1927 1139 }
+	bbox = { 1868 1102 2003 1181 }
+	area = 7528
+	cultures = { TAN = 0.222 }
+}
+province = {
+	id = 224
+	name = "West Rovana"
+	owner = KAV
+	terrain = forest
+	dev = 6
+	coastal = no
+	center = { 1759 1161 }
+	bbox = { 1726 1106 1797 1241 }
+	area = 4712
+}
+province = {
+	id = 225
+	name = "East Rovana"
+	owner = KAV
+	terrain = forest
+	dev = 6
+	coastal = no
+	center = { 1821 1201 }
+	bbox = { 1768 1154 1877 1249 }
+	area = 6832
+}
+province = {
+	id = 226
+	name = "Kavina"
+	owner = KAV
+	terrain = hills
+	dev = 2
+	coastal = no
+	center = { 1873 1195 }
+	bbox = { 1854 1156 1893 1215 }
+	area = 1532
+}
+province = {
+	id = 227
+	name = "Kadarevo"
+	owner = KAV
+	terrain = farmland
+	dev = 12
+	coastal = no
+	center = { 1915 1199 }
+	bbox = { 1886 1174 1949 1223 }
+	area = 2092
+}
+province = {
+	id = 228
+	name = "East Kavova"
+	owner = KAV
+	terrain = farmland
+	dev = 5
+	coastal = no
+	center = { 1773 1209 }
+	bbox = { 1762 1188 1785 1227 }
+	area = 600
+}
+province = {
+	id = 229
+	name = "Hororum"
+	owner = OTO
+	terrain = mountains
+	dev = 2
+	coastal = no
+	center = { 1657 1161 }
+	bbox = { 1604 1126 1723 1201 }
+	area = 5644
+	cultures = { PIR = 0.97 }
+}
+province = {
+	id = 230
+	name = "Serund"
+	owner = DRI
+	terrain = farmland
+	dev = 4
+	coastal = no
+	center = { 1529 599 }
+	bbox = { 1412 566 1555 623 }
+	area = 4760
+}
+province = {
+	id = 231
+	name = "Velava"
+	owner = DRI
+	terrain = forest
+	dev = 10
+	coastal = no
+	center = { 1419 661 }
+	bbox = { 1364 604 1519 719 }
+	area = 12172
+}
+province = {
+	id = 232
+	name = "Driost"
+	owner = DRI
+	terrain = farmland
+	dev = 7
+	coastal = no
+	center = { 1607 731 }
+	bbox = { 1516 622 1647 783 }
+	area = 8576
+}
+province = {
+	id = 233
+	name = "Gorenn"
+	owner = DRI
+	terrain = hills
+	dev = 5
+	coastal = no
+	center = { 1555 805 }
+	bbox = { 1488 760 1625 849 }
+	area = 6892
+}
