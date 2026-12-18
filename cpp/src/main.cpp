@@ -64,8 +64,10 @@ int main(int argc, char** argv) {
   return 0;
 }
 #else
+void installCrashHandler(const std::string& dir);
 int main(int argc, char** argv) {
   findBaseDir(argc > 0 ? argv[0] : "");
+  installCrashHandler(g_baseDir);
   return runApp();
 }
 #endif

@@ -59,9 +59,12 @@ target_link_libraries(Alterica PRIVATE raylib imgui_lib)
 target_compile_definitions(Alterica PRIVATE ALTERICA_VERSION="${PROJECT_VERSION}")
 
 if(WIN32)
+  target_link_libraries(Alterica PRIVATE dbghelp)
   # a windowed app: no console window behind the game
   if(MSVC)
-    target_link_options(Alterica PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)
+    # keep symbols in a separate .pdb so crash reports name the function
+    target_compile_options(Alterica PRIVATE /Zi)
+    target_link_options(Alterica PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup /DEBUG /OPT:REF /OPT:ICF)
   else()
     target_link_options(Alterica PRIVATE -mwindows -static -static-libgcc -static-libstdc++ -s)
   endif()

@@ -165,7 +165,15 @@ static void topBar() {
     if (button("Diplomacy", A.rightTab == RIGHT_DIPLOMACY ? B_TOP_ON : B_TOP)) A.rightTab = A.rightTab == RIGHT_DIPLOMACY ? RIGHT_NONE : RIGHT_DIPLOMACY;
     tip("Diplomacy: every nation, their opinion of you, alliances, pacts and truces");
     ImGui::SameLine(0, 4 * S);
-    if (button("\xE2\x89\xA1", B_TOP, true, nullptr, 32 * S)) A.modal = MODAL_MENU;
+    // the menu button: three drawn bars (the fonts have no "≡" glyph)
+    bool openMenu = button("##menu", B_TOP, true, nullptr, 32 * S);
+    {
+      ImVec2 a = ImGui::GetItemRectMin(), b = ImGui::GetItemRectMax();
+      float cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, hw = 7 * S, th = std::max(1.5f, 1.8f * S);
+      ImU32 c = ImGui::IsItemHovered() ? rgbU(0xff, 0xf3, 0xd0) : rgbU(0xf0, 0xe2, 0xbf);
+      for (int i = -1; i <= 1; i++) dl->AddRectFilled({cx - hw, cy + i * 5 * S - th / 2}, {cx + hw, cy + i * 5 * S + th / 2}, c, th / 2);
+    }
+    if (openMenu) A.modal = MODAL_MENU;
     tip("Menu: save, load, help, quit (Esc)");
   }
   dl->ChannelsMerge();

@@ -473,6 +473,9 @@ static void autoShots() {
   static bool on = std::getenv("ALTERICA_SHOTS") != nullptr;
   if (!on) return;
   static int f = 0; f++;
+  // ALTERICA_SHOTS=start only starts a game as the first nation (for testing by hand)
+  static bool startOnly = std::string(std::getenv("ALTERICA_SHOTS")) == "start";
+  if (startOnly) { if (f == 30) { startGame(0); A.paused = true; } return; }
   auto shot = [](const char* n) { TakeScreenshot(n); };
   switch (f) {
     case 30: shot("01_title.png"); A.menuScreen = 1; break;
