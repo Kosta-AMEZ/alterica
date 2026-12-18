@@ -1,0 +1,57 @@
+{
+  "name": "alterica",
+  "productName": "Alterica",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A grand strategy game set in the rival realms of Alterica.",
+  "main": "main.js",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/build.mjs && electron .",
+    "smoke": "node tools/build.mjs && electron tools/smoke.js",
+    "dist": "node tools/build.mjs && electron-builder --win"
+  },
+  "devDependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/im-fell-english-sc": "^5.3.1",
+    "@fontsource/old-standard-tt": "^5.3.1",
+    "@fontsource/unifrakturmaguntia": "^5.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.alterica.game",
+    "productName": "Alterica",
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Alterica-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Alterica-${version}-portable.exe"
+    }
+  }
+}
