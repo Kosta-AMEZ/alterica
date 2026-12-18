@@ -3,3 +3,6 @@ app/
 dist/
 *.png
 !assets/**/*.png
+
+# the C++ game reads these images at start
+!cpp/data/**/*.png
