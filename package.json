@@ -9,7 +9,7 @@
     "build": "node tools/build.mjs",
     "start": "node tools/build.mjs && electron .",
     "smoke": "node tools/build.mjs && electron tools/smoke.js",
-    "dist": "node tools/build.mjs && electron-builder --win"
+    "dist": "node tools/build.mjs && electron-builder --win --publish never"
   },
   "devDependencies": {
     "@fontsource/cinzel": "^5.3.1",
