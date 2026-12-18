@@ -7,10 +7,8 @@ It runs as a Windows desktop app built with Electron.
 ## Playing
 
 Download the latest build from the **Actions** tab (workflow "Build Windows exe", artifact
-`Alterica-windows`). It contains:
-
-- `Alterica-Setup-<version>.exe`, an installer
-- `Alterica-<version>-portable.exe`, a single file that runs without installing
+`Alterica-windows`). It contains `Alterica-<version>-portable.exe`, a single file that runs
+without installing.
 
 In game: Space pauses, 1 to 5 set the speed, drag or WASD pans, the mouse wheel zooms,
 F11 toggles fullscreen.
@@ -22,7 +20,7 @@ Requires Node.js 22.
 ```
 npm install
 npm start        # build and open the game in a window
-npm run dist     # build the Windows installer and portable exe (on Windows)
+npm run dist     # build the portable Windows exe (on Windows)
 ```
 
 ### Layout
