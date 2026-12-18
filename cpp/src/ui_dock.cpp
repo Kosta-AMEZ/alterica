@@ -71,6 +71,30 @@ void musicUpdate() {
     if (!IsMusicStreamPlaying(cur) || (len > 0 && t >= len - 0.05f)) musNext();
   }
 }
+// ALTERICA_SHOTS=selftest: one music action per call, the same ones the gramophone's controls make
+const char* musicSelfTest(int step) {
+  int n = (int)TRACKS.size();
+  switch (step) {
+    case 0: A.musicPanel = true; return "open the gramophone";
+    case 1: musToggle(); return "music off";
+    case 2: musToggle(); return "music on";
+    case 3: musNext(); return "next record";
+    case 4: musPrev(); return "previous record";
+    case 5: musPauseResume(); return "pause";
+    case 6: musPauseResume(); return "play";
+    case 7: g_musVol = 0.2; if (curLoaded) SetMusicVolume(cur, (float)g_musVol); saveSettings(); return "volume 20%";
+    case 8: if (curIdx >= 0) { g_musEnabled[curIdx] = false; saveSettings(); if (playing) musNext(); } return "untick the playing record";
+    default: break;
+  }
+  int i = step - 9;
+  if (i < n) { g_musOn = true; g_musEnabled[i] = true; saveSettings(); musPlay(i); return "play a record from the list"; }
+  i -= n;
+  if (i < n) { g_musEnabled[i] = false; saveSettings(); if (i == curIdx && playing) musNext(); return "untick a record"; }
+  i -= n;
+  if (i == 0) { for (int t = 0; t < n; t++) g_musEnabled[t] = true; saveSettings(); musNext(); return "tick every record"; }
+  if (i == 1) { A.musicPanel = false; return "close the gramophone"; }
+  return nullptr;
+}
 void musicShutdown() { musStop(); if (IsAudioDeviceReady()) CloseAudioDevice(); }
 
 // ---------------- icons ----------------
@@ -172,7 +196,15 @@ static void musicPanel() {
     ImGui::PushFont(fBold, 13.5f); text(INK, "%s", TRACKS[i].title.c_str()); ImGui::PopFont();
     small(MUTED, "%s%s", TRACKS[i].composer.c_str(), TRACKS[i].note.empty() ? "" : (" \xC2\xB7 " + TRACKS[i].note).c_str());
     ImGui::EndGroup();
-    if (i == curIdx && playing) { ImGui::SameLine(); text(BUR, "\xE2\x99\xAA"); }
+    if (i == curIdx && playing) {
+      // a drawn quaver (the fonts have no music-note glyph)
+      ImGui::SameLine(); ImVec2 q = ImGui::GetCursorScreenPos(); ImDrawList* d2 = ImGui::GetWindowDrawList();
+      float u = S;
+      d2->AddCircleFilled({q.x + 4 * u, q.y + 13 * u}, 3 * u, BUR);
+      d2->AddLine({q.x + 6.6f * u, q.y + 13 * u}, {q.x + 6.6f * u, q.y + 2 * u}, BUR, 1.4f * u);
+      d2->AddBezierQuadratic({q.x + 6.6f * u, q.y + 2 * u}, {q.x + 11 * u, q.y + 5 * u}, {q.x + 10 * u, q.y + 9 * u}, BUR, 1.4f * u);
+      ImGui::Dummy({12 * u, 16 * u});
+    }
     ImGui::PopID();
   }
   if (!TRACKS.empty()) ImGui::EndChild();

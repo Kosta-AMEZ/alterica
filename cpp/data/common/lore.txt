@@ -220,7 +220,7 @@ lore = {
 	motto = "We Remain"
 	fact = { name = "Government" value = "Principality under Drinian protection" }
 	fact = { name = "Seat" value = "Ghal" }
-	fact = { name = "Faith" value = "Ghalgian Apostolic Church" }
+	fact = { name = "Faith" value = "The Old Covenant of the Crescent, as in Otorum" }
 	fact = { name = "Peoples" value = "Ghalgian (71%), Torrean and Otorumi minorities" }
 	fact = { name = "Founded" value = "1864, at the Congress of Drinholm" }
 	section = {
@@ -229,8 +229,14 @@ lore = {
 	}
 	section = {
 		title = "The Ghalgian People"
-		text = "The Ghalgians are the native people of western Otorum. Long before the Otorumi horse clans came down from the plateau, Ghalgian kings ruled the green valleys of Karorum and Gumul, and their old cathedrals and hill monasteries still stand there today. Those valleys, the true heartland of the Ghalgian nation, lie south of the present border, inside Otorum."
-		text = "For five centuries of Otorumi rule the Ghalgians were taxed, conscripted and gradually stripped of their language and faith. Schools taught only Otorumi, churches were closed or turned into mosques, and whole districts were resettled. Ghalgian nationalists call it a slow genocide. Not every Ghalgian agrees: a sizeable pro-Otorum party, especially among the landowners and officials of the south, sees their history as one of joining the empire and rising within it, and many Ghalgians have served the Padishah with distinction."
+		text = "The Ghalgians are the native people of western Otorum. Long before the Otorumi horse clans came down from the plateau, Ghalgian kings ruled the green valleys of Karorum and Gumul, and the ruins of their old cathedrals and hill monasteries still stand there today. Those valleys, the true heartland of the Ghalgian nation, lie south of the present border, inside Otorum."
+		text = "For five centuries of Otorumi rule the Ghalgians were taxed, conscripted and gradually stripped of their language and their old church. Schools taught only Otorumi, churches were closed or turned into houses of the Covenant, and whole districts were resettled. Ghalgian nationalists call it a slow genocide. Not every Ghalgian agrees: a sizeable pro-Otorum party, especially among the landowners and officials of the south, sees their history as one of joining the empire and rising within it, and many Ghalgians have served the Padishah with distinction."
+	}
+	section = {
+		title = "The Conversion"
+		text = "The Ghalgians were once a people of the Apostolic Church, with their own liturgy, their own alphabet and a patriarch at Karorum. Under Otorumi rule, converts to the Covenant of the Crescent paid lower taxes, could own land freely and could rise in the Padishah's service, while those who kept the old faith were taxed double and barred from office. Over three centuries, village by village, the Ghalgians converted. By 1800 the old church survived only in a handful of mountain monasteries, and today nearly every Ghalgian worships as the Otorumi do."
+		text = "The conversion sits at the heart of the Ghalgian question. To the pro-Otorum party it proves that the Ghalgians long ago became part of the empire, sharing its faith and its fortunes. To the nationalists it is the deepest wound of all: a people made to forget even its prayers. Many of them keep the old saints' days in secret, and the ruined cathedrals of Karorum and Gumul have become places of pilgrimage for Ghalgians who no longer share the faith that built them."
+		text = "The shared faith also makes Ghalgia an awkward client for Catholic Drinia. Drinian officials find themselves protecting a people who pray in the same way as the empire they are meant to resist, and Otorumi preachers cross the border freely, reminding the faithful of Ghal that their true brothers live in Cankadar."
 	}
 	section = {
 		title = "A State of Refugees"
@@ -239,7 +245,7 @@ lore = {
 	}
 	section = {
 		title = "Ghalgia Today"
-		text = "The principality survives on Drinian subsidies and Drinian guarantees, and its government rarely acts without first consulting Drinholm. Its politics are dominated by the dream of the lost south: every Ghalgian schoolchild learns the names of the cathedral towns beyond the border, and many expect one day to see them free. In Cankadar, Ghalgia is seen for exactly what Drinia built it to be: a knife pointed at the empire's side."
+		text = "The principality survives on Drinian subsidies and Drinian guarantees, and its government rarely acts without first consulting Drinholm. Its politics are dominated by the dream of the lost south: every Ghalgian schoolchild learns the names of the old cathedral towns beyond the border, and many expect one day to see them free. In Cankadar, Ghalgia is seen for exactly what Drinia built it to be: a knife pointed at the empire's side."
 	}
 }
 

@@ -81,6 +81,7 @@ void drawWarPanel();
 void drawDock();
 void drawMapTooltip();
 void musicInit(); void musicUpdate(); void musicShutdown();
+const char* musicSelfTest(int step);   // one gramophone action per step, nullptr when done
 std::string newsHeadline(const News& n);
 bool newsInvolves(const News& n, int k);
 

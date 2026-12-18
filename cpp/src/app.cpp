@@ -6,6 +6,7 @@
 #include "rlImGui.h"
 #include "imgui_internal.h"
 #include <algorithm>
+#include <cstdio>
 #include <chrono>
 #include <filesystem>
 #include <fstream>
@@ -478,6 +479,24 @@ static void autoShots() {
   // ALTERICA_SHOTS=start only starts a game as the first nation (for testing by hand)
   static bool startOnly = std::string(std::getenv("ALTERICA_SHOTS")) == "start";
   if (startOnly) { if (f == 30) { startGame(0); A.paused = true; } return; }
+  // ALTERICA_SHOTS=selftest opens the menu and works every music control, writing each step to
+  // selftest.txt first, so a crash on another machine shows the step it happened on
+  static bool selfTest = std::string(std::getenv("ALTERICA_SHOTS")) == "selftest";
+  if (selfTest) {
+    static FILE* log = std::fopen(userPath("selftest.txt").c_str(), "w");
+    auto note = [&](const char* what) { if (log) { std::fprintf(log, "frame %d: %s\n", f, what); std::fflush(log); } };
+    static int step = 0;
+    if (f == 30) { note("start a game"); startGame(0); A.paused = true; }
+    else if (f == 40) { note("open the menu"); A.modal = MODAL_MENU; }
+    else if (f == 50) { note("menu shown"); TakeScreenshot("selftest_menu.png"); }
+    else if (f == 52) { note("close the menu"); A.modal = MODAL_NONE; }
+    else if (f >= 60 && f % 4 == 0) {
+      const char* what = musicSelfTest(step++);
+      if (what) { note(what); if (step == 2) TakeScreenshot("selftest_music.png"); }
+      else { note("done"); if (log) std::fclose(log); log = nullptr; A.quit = true; }
+    }
+    return;
+  }
   auto shot = [](const char* n) { TakeScreenshot(n); };
   switch (f) {
     case 30: shot("01_title.png"); A.menuScreen = 1; break;

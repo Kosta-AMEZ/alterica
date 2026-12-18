@@ -351,11 +351,27 @@ static void population(int k) {
   for (int s : sts) {
     ImGui::PushID(s);
     bool op = nw.open.count(s) > 0;
-    float y = ImGui::GetCursorPosY();
-    if (rowSel("##s", nw.scopeKind == 1 && nw.scopeS == s)) { nw.scopeKind = 1; nw.scopeS = s; nw.open.insert(s); }
-    ImGui::SetCursorPosY(y);
-    if (ImGui::SmallButton(op ? "\xE2\x96\xBE" : "\xE2\x96\xB8")) { if (op) nw.open.erase(s); else nw.open.insert(s); }
-    ImGui::SameLine(0, 3 * S);
+    // the arrow folds and unfolds the state; clicking the rest of the row selects it (and unfolds it,
+    // or folds it again when it was already the selected state)
+    ImVec2 rp = ImGui::GetCursorScreenPos(); float rh = ImGui::GetTextLineHeight() + 2 * S, aw = 18 * S;
+    bool selNow = nw.scopeKind == 1 && nw.scopeS == s;
+    if (rowSel("##s", selNow)) {
+      bool onArrow = ImGui::GetIO().MousePos.x < rp.x + aw;
+      if (onArrow || selNow) { if (op) nw.open.erase(s); else nw.open.insert(s); }
+      else nw.open.insert(s);
+      if (!onArrow) { nw.scopeKind = 1; nw.scopeS = s; }
+    }
+    {
+      ImDrawList* dl = ImGui::GetWindowDrawList();
+      bool hvA = ImGui::IsItemHovered() && ImGui::GetIO().MousePos.x < rp.x + aw;
+      ImU32 c = hvA ? rgbU(0x8a, 0x1e, 0x2a) : BUR;
+      if (hvA) dl->AddRectFilled(rp, {rp.x + aw - 2 * S, rp.y + rh}, rgbU(107, 28, 37, 30), 2 * S);
+      float cx = rp.x + aw / 2 - 1 * S, cy = rp.y + rh / 2, r = 4 * S;
+      if (op) dl->AddTriangleFilled({cx - r, cy - r * 0.5f}, {cx + r, cy - r * 0.5f}, {cx, cy + r * 0.7f}, c);
+      else dl->AddTriangleFilled({cx - r * 0.5f, cy - r}, {cx - r * 0.5f, cy + r}, {cx + r * 0.7f, cy}, c);
+      tip(op ? "Click the arrow to fold this state" : "Click the arrow to show this state's provinces");
+    }
+    ImGui::SetCursorScreenPos({rp.x + aw, rp.y + 1 * S});
     if (G->owner[states[s].p] != k) { small(MUTED, "(part)"); ImGui::SameLine(0, 3 * S); }
     text(INK, "%s", states[s].name.c_str()); ImGui::SameLine(tw - 50 * S); small(MUTED, "%s", fmtPop(statePop(s, k)).c_str());
     if (op) {
@@ -663,9 +679,10 @@ void drawNationWindow() {
   }
   static const char* NAMES[] = {"", "Production", "Budget", "Trade", "Population", "Nations"};
   ImGui::SameLine(0, 24 * S);
-  ImGui::SetCursorScreenPos({ImGui::GetCursorScreenPos().x, b.y - 30 * S});
   for (int t = NW_PRODUCTION; t <= NW_NATIONS; t++) {
     if (t > NW_PRODUCTION) ImGui::SameLine(0, 3 * S);
+    // every tab is pinned to the bottom of the head band, so they all sit on one line
+    ImGui::SetCursorScreenPos({ImGui::GetCursorScreenPos().x, b.y - 30 * S});
     ImGui::PushFont(t == nw.tab ? fBold : nullptr, 15.0f);
     ImVec2 ts = ImGui::CalcTextSize(NAMES[t]); ImVec2 p = ImGui::GetCursorScreenPos();
     float bw = ts.x + 26 * S, bh = 30 * S;
