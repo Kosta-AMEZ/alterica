@@ -4,6 +4,10 @@ let WARSET = new Set(), SIDESET = new Set();
 let WARM = new Uint8Array(NA * NA), FRM = new Uint8Array(NA * NA);
 let SUP = {};             // country idx -> Uint8Array supplied cells (only for countries at war)
 let OCC = new Int32Array(NA * NA), OWNCELLS = new Int32Array(NA);
+// CTRL_VER counts changes to cell control or province ownership, so daily scans can be skipped
+// when nothing moved. setCtrl keeps OCC up to date itself; other bulk writers set OCC_FULL.
+let CTRL_VER = 0, OCC_FULL = true;
+function ctrlBulkChanged() { CTRL_VER++; OCC_FULL = true; }
 let CITYCTRL = new Int8Array(CITIES.length);
 let onLog = null, onPopup = null, onChange = null, onNews = null;
 function news(n) { n.h = G.hour; if (onNews) onNews(n); }
@@ -20,6 +24,7 @@ function newGame(player, seed) {
   G = g;
   syncOwners();
   for (let c = 0; c < NC; c++) CTRL[c] = cellProv[c] >= 0 ? OWNI[cellProv[c]] + 1 : 0;
+  ctrlBulkChanged();
   ctrlAllDirty = true; refreshCities();
   const nb = countryNeighbours();
   for (const a of CKEYS) for (const b of CKEYS) if (a < b) {
@@ -41,7 +46,7 @@ function newGame(player, seed) {
 }
 function startArmies(k) { let s = 0; for (let p = 0; p < NP; p++) if (PROV[p].country === k) s += RAWPOP[p]; return startArmiesFor(s); }
 function startArmiesFor(pop) { return Math.max(5, Math.round(pop / 44000) + 2); }
-function syncOwners() { for (let p = 0; p < NP; p++) OWNI[p] = CIDX[G.owner[p]]; }
+function syncOwners() { for (let p = 0; p < NP; p++) OWNI[p] = CIDX[G.owner[p]]; ctrlBulkChanged(); }
 function refreshCities() { CITIES.forEach((ct, i) => { CITYCTRL[i] = CTRL[ct.cell] - 1; }); }
 function spawnDot(k, x, y, hp) {
   // find passable spot near (x,y)

@@ -303,6 +303,7 @@ function renderRegion(x0, y0, x1, y1) {
     }
   }
   MAPCTX.putImageData(MAPIMG, 0, 0, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+  BASE_VER++; MIP_STALE = true;
 }
 function renderAll() { bordersDirty = true; prepModeColors(); renderRegion(0, 0, MW - 1, MH - 1); dirty.clear(); labelsDirty = true; }
 function flushDirty() {
@@ -322,7 +323,7 @@ function flushDirty() {
 // rotated box that fits the name, avoiding cities.
 const LG = 2, LW = Math.ceil(GW / LG), LH = Math.ceil(GH / LG);
 function computeLabels() {
-  LABELS = [];
+  LABELS = []; BASE_VER++;
   if (!G) return;
   const own = new Int8Array(LW * LH).fill(-1);
   for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {

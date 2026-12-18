@@ -16,6 +16,7 @@ function spawnRebels(occ) {
   for (const k in by) if (by[k].n >= 3 || k === G.player) news({ kind: 'revolt', p: by[k].ps[0], ps: by[k].ps, k, n: by[k].n });
 }
 function revertRebelLand() {
+  ctrlBulkChanged();
   const has = new Uint8Array(NP);
   for (const d of G.dots) if (d.oi === RI) { const p = cellProv[cellOf(d.x, d.y)]; if (p >= 0) { has[p] = 1; for (const e of NEI[p]) has[e.to] = 1; } }
   for (let c = 0; c < NC; c++) { if (CTRL[c] - 1 !== RI) continue; const p = cellProv[c]; if (p >= 0 && !has[p]) { CTRL[c] = OWNI[p] + 1; ctrlDirty.push(c); } }

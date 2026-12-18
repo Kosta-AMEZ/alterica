@@ -1,6 +1,6 @@
 // ======================= SAVE / LOAD =======================
 function encodeCtrl() { let s = '', prev = -1, run = 0; for (let c = 0; c < NC; c++) { const v = CTRL[c]; if (v === prev) run++; else { if (run) s += prev.toString(36) + '.' + run.toString(36) + ','; prev = v; run = 1; } } s += prev.toString(36) + '.' + run.toString(36); return s; }
-function decodeCtrl(s) { let c = 0; for (const part of s.split(',')) { const [v, r] = part.split('.'); const vv = parseInt(v, 36), rr = parseInt(r, 36); CTRL.fill(vv, c, c + rr); c += rr; } }
+function decodeCtrl(s) { let c = 0; for (const part of s.split(',')) { const [v, r] = part.split('.'); const vv = parseInt(v, 36), rr = parseInt(r, 36); CTRL.fill(vv, c, c + rr); c += rr; } ctrlBulkChanged(); }
 function serialize() {
   const r2 = v => Math.round(v * 100) / 100;
   const o = Object.assign({}, G, { ctrl: encodeCtrl(), pops: G.pops.map(l => l.map(x => ({ t: x.t, c: x.c, n: x.n, cash: r2(x.cash), mil: r2(x.mil), L: r2(x.L), E: r2(x.E), X: r2(x.X), dn: x.dn || 0 }))), dots: G.dots.map(d => ({ id: d.id, o: d.o, x: +d.x.toFixed(2), y: +d.y.toFixed(2), hp: +d.hp.toFixed(2), path: d.path, tx: d.tx, ty: d.ty, heal: d.heal })) }); return JSON.stringify(o); }

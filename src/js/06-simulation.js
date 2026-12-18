@@ -202,6 +202,8 @@ function collapsePockets() {
 function HASH_AT(c) { const x = (c % GW) * CELL, y = Math.floor(c / GW) * CELL; const r = []; near(x + CELL / 2, y + CELL / 2, CELL, d => { if (cellOf(d.x, d.y) === c) r.push(d); }); return r; }
 
 function recountOcc() {
+  if (!OCC_FULL) return;
+  OCC_FULL = false;
   OCC.fill(0); OWNCELLS.fill(0);
   for (let c = 0; c < NC; c++) { const p = cellProv[c]; if (p < 0) continue; const o = OWNI[p], x = CTRL[c] - 1; OWNCELLS[o]++; if (x !== o && x >= 0) OCC[x * NA + o]++; }
 }

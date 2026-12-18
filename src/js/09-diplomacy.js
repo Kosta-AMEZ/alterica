@@ -153,7 +153,7 @@ function concludePeace(a, b, xGets, rGets) {
   G.c[a].lastPeaceWith = b; G.c[b].lastPeaceWith = a;
   afterPeace();
 }
-function transferProv(p, to) { G.owner[p] = to; OWNI[p] = CIDX[to]; markDirty(p); for (const e of NEI[p]) markDirty(e.to); }
+function transferProv(p, to) { G.owner[p] = to; OWNI[p] = CIDX[to]; ctrlBulkChanged(); markDirty(p); for (const e of NEI[p]) markDirty(e.to); }
 function endWar(w) { G.wars = G.wars.filter(x => x !== w); rebuildDiplo(); }
 function removeFromWar(w, k) {
   w.att = w.att.filter(x => x !== k); w.def = w.def.filter(x => x !== k);
@@ -162,7 +162,7 @@ function removeFromWar(w, k) {
   rebuildDiplo();
 }
 function afterPeace() {
-  rebuildDiplo();
+  rebuildDiplo(); ctrlBulkChanged();
   for (let c = 0; c < NC; c++) {
     const p = cellProv[c]; if (p < 0) continue;
     const o = OWNI[p], x = CTRL[c] - 1;

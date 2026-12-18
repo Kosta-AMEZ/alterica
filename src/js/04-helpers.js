@@ -70,7 +70,8 @@ function tidyOccupation() {
 }
 function setCtrl(c, ni) {
   const old = CTRL[c] - 1; if (old === ni) return;
-  CTRL[c] = ni + 1; ctrlDirty.push(c); TIDY.push(c);
+  CTRL[c] = ni + 1; ctrlDirty.push(c); TIDY.push(c); CTRL_VER++;
+  const pp = cellProv[c]; if (pp >= 0) { const o = OWNI[pp]; if (old !== o && old >= 0) OCC[old * NA + o]--; if (ni !== o && ni >= 0) OCC[ni * NA + o]++; }
   const ci = cityAt[c];
   if (ci >= 0) {
     CITYCTRL[ci] = ni;

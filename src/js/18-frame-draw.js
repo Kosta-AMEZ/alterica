@@ -21,7 +21,7 @@ function buildFronts() {
     if (y + 1 < GH) { const b = CTRL[c + GW] - 1; if (b >= 0 && b !== a && WARM[a * NA + b]) add(V(x, y + 1), V(x + 1, y + 1)); }
   }
   const path = new Path2D();
-  if (!ne) { FRONT_PATH = null; return; }
+  if (!ne) { if (FRONT_PATH) BASE_VER++; FRONT_PATH = null; return; }
   const used = new Set(), ek = (a, b) => a < b ? a * 1e6 + b : b * 1e6 + a;
   const starts = [...adj.keys()].sort((a, b) => (adj.get(a).length === 2) - (adj.get(b).length === 2));
   const W1 = GW + 1, sc = CELL * S;
@@ -39,7 +39,7 @@ function buildFronts() {
     }
     path.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) path.lineTo(pts[i][0], pts[i][1]);
   }
-  FRONT_PATH = path;
+  FRONT_PATH = path; BASE_VER++;
 }
 function rdp(pts, eps) { // Ramer-Douglas-Peucker simplification
   if (pts.length < 3) return pts;
@@ -90,7 +90,7 @@ function ovlHiRegion(cx0, cy0, cx1, cy1) {
       D[o] = OVL_COL[best * 3]; D[o + 1] = OVL_COL[best * 3 + 1]; D[o + 2] = OVL_COL[best * 3 + 2]; D[o + 3] = 105;
     }
   }
-  OVLHCTX.putImageData(OVLHIMG, 0, 0, u0, v0, u1 - u0 + 1, v1 - v0 + 1);
+  OVLHCTX.putImageData(OVLHIMG, 0, 0, u0, v0, u1 - u0 + 1, v1 - v0 + 1); BASE_VER++;
 }
 function flushOverlay(now) {
   if (!G) return;
@@ -198,7 +198,7 @@ function buildBorderPaths() {
     const P = !same ? CTRYB_PATH : r.a >= 2 && r.b >= 2 && PSTATE[r.a - 2] !== PSTATE[r.b - 2] ? STATEB_PATH : PROVB_PATH, sp = r.sp;
     P.moveTo(sp[0][0], sp[0][1]); for (let i = 1; i < sp.length; i++) P.lineTo(sp[i][0], sp[i][1]);
   }
-  bordersDirty = false;
+  bordersDirty = false; BASE_VER++;
 }
 function drawVectors(ctx, z, now, animate) {
   if (!SBORD) initVectors();
@@ -211,7 +211,7 @@ function drawVectors(ctx, z, now, animate) {
     for (const f of RIVER_FADE) { ctx.globalAlpha = f[5] * f[5]; ctx.lineWidth = Math.max(f[4] * 0.85, 0.7 / z); ctx.beginPath(); ctx.moveTo(f[0], f[1]); ctx.lineTo(f[2], f[3]); ctx.stroke(); }
     ctx.globalAlpha = 1;
     if (z > 0.35) {
-      ctx.setLineDash([5, 9]); ctx.lineDashOffset = animate ? -(now / 1000 * 7) % 14 : 0;
+      ctx.setLineDash([5, 9]); ctx.lineDashOffset = typeof animate === 'number' ? animate : animate ? -(now / 1000 * 7) % 14 : 0;
       for (const B of RIVER_BUCKETS) { if (!B.n || B.w * z < 1.4) continue; ctx.strokeStyle = 'rgba(236,242,246,0.35)'; ctx.lineWidth = Math.max(B.w * 0.32, 0.5 / z); ctx.stroke(B.p); }
       ctx.setLineDash([]);
     }
@@ -234,15 +234,52 @@ function countryOutline(k) {
   return { k, p };
 }
 
+// Base layer cache (see drawFrame) and its invalidation counter
+let BASECV = null, BASECTX = null, BASE_KEY = '', BASE_VER = 0;
+// Country names, letter-spaced along each nation's label box. Glyph widths are measured once per label.
+function drawCountryLabels(ctx, z) {
+  const alpha = clamp((0.95 - z) / 0.35, 0, 1);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.strokeStyle = `rgba(240,232,212,${0.35 * alpha})`; ctx.fillStyle = `rgba(30,22,16,${0.82 * alpha})`;
+  for (const L of LABELS) {
+    ctx.save(); ctx.translate(L.x, L.y); ctx.rotate(L.ang);
+    ctx.font = `600 ${L.size}px Cinzel, 'Old Standard TT', Georgia, serif`;
+    if (!L.glyphs) { const chars = L.name.split(''); L.glyphs = { chars, widths: chars.map(c => ctx.measureText(c).width) }; }
+    const { chars, widths } = L.glyphs, sp = L.size * 0.26;
+    const tot = widths.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
+    let x = -tot / 2;
+    ctx.lineWidth = L.size * 0.09;
+    for (let i = 0; i < chars.length; i++) { ctx.strokeText(chars[i], x + widths[i] / 2, 0); ctx.fillText(chars[i], x + widths[i] / 2, 0); x += widths[i] + sp; }
+    ctx.restore();
+  }
+}
+// The full-size map is 3782 x 3162. Scaling it down that far every frame is slow, so smaller
+// copies are kept for zoomed-out views and refreshed when the map changes.
+let MIPS = [], MIP_STALE = true, MIP_T = 0;
+function drawMapImage(ctx, scale) {
+  if (scale >= 0.75) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(MAPCV, 0, 0); return; }
+  const now = performance.now();
+  if (MIP_STALE && (now - MIP_T > 400 || !MIPS.length)) {
+    MIP_STALE = false; MIP_T = now;
+    let src = MAPCV; MIPS = [];
+    for (let f = 2; f <= 8; f *= 2) {
+      const c = document.createElement('canvas'); c.width = Math.ceil(MW * S / f); c.height = Math.ceil(MH * S / f);
+      const cx = c.getContext('2d'); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+      cx.drawImage(src, 0, 0, c.width, c.height); MIPS.push({ f, c }); src = c;
+    }
+  }
+  // pick the smallest copy that is still at least as detailed as the screen
+  let pick = null; for (const m of MIPS) if (1 / m.f >= scale) pick = m;
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  if (pick) ctx.drawImage(pick.c, 0, 0, MW * S, MH * S); else ctx.drawImage(MAPCV, 0, 0);
+}
 function drawFrame(ctx, W, H, now) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.fillStyle = '#c9d2d7'; ctx.fillRect(0, 0, W, H);
   const z = VIEW.z;
-  ctx.setTransform(z, 0, 0, z, -VIEW.x * z, -VIEW.y * z);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(MAPCV, 0, 0);
+  ctx.setTransform(z * DPR, 0, 0, z * DPR, -VIEW.x * z * DPR, -VIEW.y * z * DPR);
   if (!G) {
+    drawMapImage(ctx, z * DPR);
     drawVectors(ctx, z, now, false);
     if (VIEW.hi) {
       if (!HI_PATH || HI_PATH.k !== VIEW.hi) HI_PATH = countryOutline(VIEW.hi);
@@ -253,14 +290,36 @@ function drawFrame(ctx, W, H, now) {
     return;
   }
   flushOverlay(now);
-  ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(OVLH, 0, 0, GW * CELL * S, GH * CELL * S);
-  drawVectors(ctx, z, now, !paused && !modalOpen);
-  if (FRONT_PATH) {
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(25,12,6,0.8)'; ctx.lineWidth = Math.max(2.6 / z, 1.5); ctx.stroke(FRONT_PATH);
-    ctx.setLineDash([7 / z, 5 / z]); ctx.strokeStyle = '#ff5a36'; ctx.lineWidth = Math.max(1.5 / z, 0.9); ctx.stroke(FRONT_PATH); ctx.setLineDash([]);
+  if (labelsDirty && now - lastLabels > 600) { computeLabels(); labelsDirty = false; lastLabels = now; }
+  if (bordersDirty) buildBorderPaths();
+  // The map, occupation tint, rivers, borders, front lines and country names only change now and
+  // then, so they are drawn into a screen-sized cache and copied each frame. The cache is redrawn
+  // when the camera moves, when any of those layers change, or when the river current ticks on.
+  const animate = !paused && !modalOpen;
+  const dashStep = 1 / Math.max(z, 0.35);   // move the river current one screen pixel at a time
+  const phase = animate && z > 0.35 ? Math.round((now / 1000 * 7) % 14 / dashStep) : 0;
+  const key = VIEW.x + ',' + VIEW.y + ',' + z + ',' + W + ',' + H + ',' + DPR + ',' + BASE_VER + ',' + phase;
+  if (!BASECV || BASECV.width !== CV.width || BASECV.height !== CV.height) { BASECV = document.createElement('canvas'); BASECV.width = CV.width; BASECV.height = CV.height; BASECTX = BASECV.getContext('2d'); BASE_KEY = ''; }
+  if (BASE_KEY !== key) {
+    BASE_KEY = key;
+    const b = BASECTX;
+    b.setTransform(DPR, 0, 0, DPR, 0, 0);
+    b.fillStyle = '#c9d2d7'; b.fillRect(0, 0, W, H);
+    b.setTransform(z * DPR, 0, 0, z * DPR, -VIEW.x * z * DPR, -VIEW.y * z * DPR);
+    drawMapImage(b, z * DPR);
+    b.imageSmoothingEnabled = true;
+    b.drawImage(OVLH, 0, 0, GW * CELL * S, GH * CELL * S);
+    drawVectors(b, z, now, -(phase * dashStep));
+    if (FRONT_PATH) {
+      b.lineCap = 'round'; b.lineJoin = 'round';
+      b.strokeStyle = 'rgba(25,12,6,0.8)'; b.lineWidth = Math.max(2.6 / z, 1.5); b.stroke(FRONT_PATH);
+      b.setLineDash([7 / z, 5 / z]); b.strokeStyle = '#ff5a36'; b.lineWidth = Math.max(1.5 / z, 0.9); b.stroke(FRONT_PATH); b.setLineDash([]);
+    }
+    if (z < 0.95) drawCountryLabels(b, z);
   }
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.drawImage(BASECV, 0, 0, W, H);
+  ctx.setTransform(z * DPR, 0, 0, z * DPR, -VIEW.x * z * DPR, -VIEW.y * z * DPR);
 
   if (VIEW.sel != null && VIEW.sel >= 0) {
     ctx.beginPath(); drawPolys(ctx, POUTS ? POUTS[VIEW.sel] : POUT[VIEW.sel]);
@@ -271,22 +330,6 @@ function drawFrame(ctx, W, H, now) {
   if (VIEW.hover >= 0 && VIEW.hover !== VIEW.sel && z > 0.5) {
     ctx.beginPath(); drawPolys(ctx, POUTS ? POUTS[VIEW.hover] : POUT[VIEW.hover]);
     ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.5 / z; ctx.stroke();
-  }
-  if (labelsDirty && now - lastLabels > 600) { computeLabels(); labelsDirty = false; lastLabels = now; }
-  if (z < 0.95) {
-    const alpha = clamp((0.95 - z) / 0.35, 0, 1);
-    for (const L of LABELS) {
-      ctx.save(); ctx.translate(L.x, L.y); ctx.rotate(L.ang);
-      ctx.font = `600 ${L.size}px Cinzel, 'Old Standard TT', Georgia, serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const sp = L.size * 0.26;
-      const chars = L.name.split(''); const widths = chars.map(c => ctx.measureText(c).width);
-      const tot = widths.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
-      let x = -tot / 2;
-      ctx.lineWidth = L.size * 0.09; ctx.strokeStyle = `rgba(240,232,212,${0.35 * alpha})`; ctx.fillStyle = `rgba(30,22,16,${0.82 * alpha})`;
-      chars.forEach((c, i) => { ctx.strokeText(c, x + widths[i] / 2, 0); ctx.fillText(c, x + widths[i] / 2, 0); x += widths[i] + sp; });
-      ctx.restore();
-    }
   }
   // paths of own selected / moving dots
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -335,7 +378,7 @@ function drawFrame(ctx, W, H, now) {
     ctx.strokeStyle = 'rgba(150,255,150,0.9)'; ctx.lineWidth = 2 / z; ctx.setLineDash([6 / z, 4 / z]);
     ctx.beginPath(); ctx.moveTo(DRAG_LINE[0] * S, DRAG_LINE[1] * S); ctx.lineTo(DRAG_LINE[2] * S, DRAG_LINE[3] * S); ctx.stroke(); ctx.setLineDash([]);
   }
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   // labels: cities & provinces
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (z >= 1.5) {

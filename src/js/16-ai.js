@@ -2,7 +2,10 @@
 function aiCountries() { return CKEYS.filter(k => G.c[k].alive && k !== G.player); }
 
 let BPAIRS = new Int32Array(0), BPN = 0;
+let BP_VER = -1;
 function scanBorders() {
+  if (BP_VER === CTRL_VER) return;
+  BP_VER = CTRL_VER;
   const out = [];
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
     const c = y * GW + x; if (cellMove[c] <= 0) continue;
