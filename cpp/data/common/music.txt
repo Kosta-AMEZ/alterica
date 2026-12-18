@@ -5,4 +5,9 @@ track = { file = "apres-un-reve"           title = "Après un rêve, Op. 7 No. 1
 track = { file = "romance-sans-paroles-3"  title = "Romance sans paroles No. 3, Op. 17"      composer = "Gabriel Fauré" }
 track = { file = "le-pas-espagnol"         title = "Dolly Suite No. 6, “Le Pas espagnol”"  composer = "Gabriel Fauré" }
 track = { file = "flight-of-the-bumblebee" title = "Flight of the Bumblebee"                 composer = "Nikolai Rimsky-Korsakov" }
+track = { file = "twilight-way"            title = "Twilight Way, Op. 85 No. 1"              composer = "Antonín Dvořák" note = "Poetic Tone Pictures" }
+track = { file = "toying"                  title = "Toying, Op. 85 No. 2"                    composer = "Antonín Dvořák" note = "Poetic Tone Pictures" }
+track = { file = "in-the-old-castle"       title = "In the Old Castle, Op. 85 No. 3"         composer = "Antonín Dvořák" note = "Poetic Tone Pictures" }
+track = { file = "reverie"                 title = "Rêverie, Op. 85 No. 6"                   composer = "Antonín Dvořák" note = "Poetic Tone Pictures" }
+track = { file = "bacchanalia"             title = "Bacchanalia, Op. 85 No. 10"              composer = "Antonín Dvořák" note = "Poetic Tone Pictures" }
 credit = "Recordings by Gregor Quendel · www.classicals.de · CC BY-NC 4.0"

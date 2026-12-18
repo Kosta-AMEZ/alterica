@@ -1,5 +1,6 @@
 // The nation ledgers: production, budget, trade, population and the ranking of nations.
 #include "ui.h"
+#include "script.h"
 #include "imgui_internal.h"
 #include <algorithm>
 #include <cstdio>
@@ -475,6 +476,104 @@ static NStat nationStats(int k) {
   s.score = s.econ / 4 + s.ind * 6 + s.str * 3;
   return s;
 }
+// ---------------- the encyclopaedia: history and lore of each realm (data/common/lore.txt) ----------------
+struct LoreSection { std::string title; std::vector<std::string> paras; };
+struct LoreEntry { std::string title, motto; std::vector<std::pair<std::string, std::string>> facts; std::vector<LoreSection> sections; bool ok = false; };
+static const std::vector<LoreEntry>& loreEntries() {
+  static std::vector<LoreEntry> L; static bool loaded = false;
+  if (loaded) return L;
+  loaded = true; L.assign(NCT, {});
+  try {
+    ScriptNode r = loadScript(dataPath("common/lore.txt"));
+    for (auto* n : r.all("lore")) {
+      int k = countryIndex(n->str("country")); if (k < 0 || k >= NCT) continue;
+      LoreEntry& e = L[k]; e.ok = true;
+      e.title = n->str("title", cname(k)); e.motto = n->str("motto");
+      for (auto* f : n->all("fact")) e.facts.push_back({f->str("name"), f->str("value")});
+      for (auto* sct : n->all("section")) { LoreSection ls; ls.title = sct->str("title"); for (auto* t : sct->all("text")) ls.paras.push_back(t->value); e.sections.push_back(ls); }
+    }
+  } catch (...) {}
+  return L;
+}
+static void encyclopaedia() {
+  NwState& nw = A.nw;
+  const auto& L = loreEntries();
+  if (nw.loreK < 0 || nw.loreK >= NCT) nw.loreK = nwNation();
+  int k = nw.loreK;
+  ImGui::Dummy({1, 10 * S});
+  ImGui::PushFont(fCinzel, 19.0f); text(BUR, "The Encyclopaedia of Alterica"); ImGui::PopFont();
+  same(12 * S); ImGui::PushFont(fItalic, 13.0f); text(MUTED, "the histories of the realms"); ImGui::PopFont();
+  { ImVec2 p = ImGui::GetCursorScreenPos(); float w = ImGui::GetContentRegionAvail().x;
+    ImGui::GetWindowDrawList()->AddLine({p.x, p.y}, {p.x + w, p.y}, RULE2, 1.2f * S); ImGui::Dummy({1, 6 * S}); }
+  float h = std::max(340 * S, ImGui::GetContentRegionAvail().y - 4 * S);
+  // left: the index of realms
+  ImGui::BeginChild("##loreidx", {200 * S, h}, ImGuiChildFlags_Borders);
+  for (int x = 0; x < NCT; x++) {
+    ImGui::PushID(x);
+    ImVec2 p = ImGui::GetCursorScreenPos();
+    if (selectable("##li", x == k, 30 * S)) nw.loreK = x;
+    ImGui::SetCursorScreenPos({p.x + 6 * S, p.y + 6 * S});
+    chip(ccol(x)); ImGui::SameLine(0, 4 * S);
+    ImGui::PushFont(x == k ? fBold : nullptr, 14.5f); text(G->c[x].alive ? INK : MUTED, "%s", cname(x).c_str()); ImGui::PopFont();
+    ImGui::SetCursorScreenPos({p.x, p.y + 32 * S});
+    ImGui::PopID();
+  }
+  ImGui::Dummy({0, 0});
+  ImGui::EndChild();
+  ImGui::SameLine(0, 10 * S);
+  // right: the article, with its fact box beside it
+  ImGui::BeginChild("##lorebody", {0, h}, ImGuiChildFlags_Borders, ImGuiWindowFlags_NoScrollbar);
+  const LoreEntry& e = L[k];
+  float boxW = 250 * S, gap = 16 * S, artW = ImGui::GetContentRegionAvail().x - boxW - gap;
+  ImGui::BeginChild("##article", {artW, 0});
+  ImGui::PushFont(fBold, 22.0f); text(INK, "%s", (e.ok ? e.title : cname(k)).c_str()); ImGui::PopFont();
+  if (e.ok && !e.motto.empty()) { ImGui::PushFont(fItalic, 14.0f); text(MUTED, "\xE2\x80\x9C%s\xE2\x80\x9D", e.motto.c_str()); ImGui::PopFont(); }
+  if (!G->c[k].alive) { ImGui::PushFont(fItalic, 14.0f); text(NEG, "This realm has fallen and is no more."); ImGui::PopFont(); }
+  if (!e.ok) small(MUTED, "No history has been written for this realm yet. Add one to data/common/lore.txt.");
+  for (auto& sct : e.sections) {
+    ImGui::Dummy({1, 4 * S});
+    sh(sct.title.c_str());
+    for (auto& para : sct.paras) { textWrapped(INK, "%s", para.c_str()); ImGui::Dummy({1, 3 * S}); }
+  }
+  ImGui::EndChild();
+  ImGui::SameLine(0, gap);
+  // the fact box, in the manner of an encyclopaedia's side panel
+  ImGui::BeginChild("##facts", {boxW, 0}, ImGuiChildFlags_Borders);
+  {
+    ImDrawList* dl = ImGui::GetWindowDrawList(); ImGuiWindow* w = ImGui::GetCurrentWindow();
+    dl->AddRectFilled(w->Pos, {w->Pos.x + w->Size.x, w->Pos.y + w->Size.y}, rgbU(255, 250, 235, 70));
+    ImGui::PushFont(fBold, 15.0f);
+    { float tw = ImGui::CalcTextSize(cname(k).c_str()).x; ImGui::SetCursorPosX(std::max(ImGui::GetCursorPosX(), (boxW - tw) / 2)); text(BUR, "%s", cname(k).c_str()); }
+    ImGui::PopFont();
+    // the flag: a banner in the nation's colour
+    { ImVec2 p = ImGui::GetCursorScreenPos(); float fw = 120 * S, fh = 72 * S, x0 = p.x + (ImGui::GetContentRegionAvail().x - fw) / 2;
+      RGB c = ccol(k);
+      dl->AddRectFilled({x0, p.y}, {x0 + fw, p.y + fh}, col(c));
+      dl->AddRectFilled({x0, p.y + fh * 0.4f}, {x0 + fw, p.y + fh * 0.6f}, rgbU(255, 255, 255, 50));
+      dl->AddRect({x0, p.y}, {x0 + fw, p.y + fh}, INK2, 0, 1.2f * S, 0);
+      ImGui::Dummy({1, fh + 6 * S}); }
+    auto row = [&](const std::string& name, const std::string& val) {
+      ImGui::PushFont(fBold, 12.5f); text(MUTED, "%s", name.c_str()); ImGui::PopFont();
+      ImGui::PushFont(nullptr, 13.5f); textWrapped(INK, "%s", val.c_str()); ImGui::PopFont();
+      ImGui::Dummy({1, 2 * S});
+    };
+    std::string capName = "-"; for (auto& ct : cities) if (ct.p == countries[k].capital) capName = ct.name;
+    row("Capital", capName);
+    for (auto& [n, v] : e.facts) row(n, v);
+    row("Culture", countries[k].culture);
+    if (G->c[k].alive) {
+      row("Population", fmtPop(nationPop(k)));
+      int me = meOrViewer();
+      if (me >= 0 && me != k) { int r = jsRound(rel(k, me)); row("Relations with " + cname(me), (r >= 0 ? "+" : "") + std::to_string(r)); }
+    }
+    row("Newspaper", countries[k].paper);
+    ImGui::Dummy({1, 2 * S});
+    if (G->c[k].alive && button("Open this nation", B_MINI)) openCountry(k);
+  }
+  ImGui::EndChild();
+  ImGui::EndChild();
+}
+
 static void nations(int) {
   NwState& nw = A.nw;
   std::vector<NStat> all; for (int k = 0; k < NCT; k++) if (G->c[k].alive) all.push_back(nationStats(k));
@@ -493,8 +592,7 @@ static void nations(int) {
   const ColDef cols[] = {{"rank", "#", "Overall rank"}, {"name", "Nation", ""}, {"score", "Score", "Economy / 4 + industry x 6 + army strength x 3"}, {"pop", "Population", ""},
                          {"econ", "Economy", "Value of everything the nation produces in a month"}, {"ind", "Industry", "Factory levels"}, {"armies", "Armies", ""},
                          {"provs", "Provinces", ""}, {"gold", "Treasury", ""}, {"mil", "Unrest", ""}, {"", me >= 0 ? "Relations" : "Status", ""}};
-  if (ImGui::BeginTable("##nat", 11, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp)) {
-    ImGui::TableSetupScrollFreeze(0, 1);
+  if (ImGui::BeginTable("##nat", 11, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_SizingStretchProp)) {
     for (auto& c : cols) ImGui::TableSetupColumn(c.name, 0, c.id == std::string("name") ? 2.2f : 1.0f);
     ImGui::TableNextRow(ImGuiTableRowFlags_Headers);
     for (int i = 0; i < 11; i++) {
@@ -538,6 +636,7 @@ static void nations(int) {
   }
   std::string dead; for (int k = 0; k < NCT; k++) if (!G->c[k].alive) dead += (dead.empty() ? "" : ", ") + cname(k);
   if (!dead.empty()) small(MUTED, "Fallen realms: %s.", dead.c_str());
+  encyclopaedia();
 }
 
 void drawNationWindow() {

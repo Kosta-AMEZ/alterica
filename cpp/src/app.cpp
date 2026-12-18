@@ -30,6 +30,7 @@ void saveSettings() {
   for (bool b : g_musEnabled) en.push(b ? "1" : "0");
   r.add("newspapers", A.newsMode == NEWS_ALL ? "all" : A.newsMode == NEWS_MINE ? "mine" : "off");
   r.add("fullscreen", A.fullscreen ? "yes" : "no");
+  r.add("chronicle", A.logCollapsed ? "folded" : "open");
   if (g_uiScaleSetting > 0) r.add("ui_scale", fmtNum(g_uiScaleSetting));
   std::ofstream f(userPath("settings.txt")); f << "# Alterica settings\n" << writeScript(r);
 }
@@ -41,6 +42,7 @@ static void loadSettings() {
   if (auto* t = r.find("tracks")) { auto w = t->words(); for (size_t i = 0; i < w.size() && i < g_musEnabled.size(); i++) g_musEnabled[i] = w[i] != "0"; }
   std::string n = r.str("newspapers", "all"); A.newsMode = n == "off" ? NEWS_OFF : n == "mine" ? NEWS_MINE : NEWS_ALL;
   A.fullscreen = r.str("fullscreen", "no") == "yes";
+  A.logCollapsed = r.str("chronicle", "open") == "folded";
   g_uiScaleSetting = (float)r.num("ui_scale", 0);
 }
 
@@ -522,7 +524,8 @@ static void autoShots() {
       if (first) { VIEW.z = 1.45 * S; VIEW.x = first->x - A.W / 2 / VIEW.z; VIEW.y = first->y - A.H / 2 / VIEW.z; R::clampView(A.W, A.H); }
       break;
     }
-    case 544: shot("24_selected.png"); A.quit = true; break;
+    case 544: shot("24_selected.png"); VIEW.selDots.clear(); A.logCollapsed = true; A.musicPanel = true; break;
+    case 552: shot("25_folded_music.png"); A.quit = true; break;
   }
 }
 

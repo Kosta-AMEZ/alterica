@@ -2,6 +2,7 @@
 #include "ui.h"
 #include "script.h"
 #include <algorithm>
+#include <cfloat>
 #include <cstdio>
 
 using namespace D;
@@ -150,6 +151,11 @@ static void musicPanel() {
   if (ImGui::SliderInt("##vol", &vol, 0, 100, "Volume %d%%")) { g_musVol = vol / 100.0; if (curLoaded) SetMusicVolume(cur, (float)g_musVol); }
   if (ImGui::IsItemDeactivatedAfterEdit()) saveSettings();
   ImGui::Dummy({1, 4 * S});
+  // the record list scrolls once it is taller than about half the screen
+  if (!TRACKS.empty()) {
+    ImGui::SetNextWindowSizeConstraints({0, 0}, {FLT_MAX, std::max(120 * S, A.H * 0.45f)});
+    ImGui::BeginChild("##tracks", {0, 0}, ImGuiChildFlags_AutoResizeY);
+  }
   for (int i = 0; i < (int)TRACKS.size(); i++) {
     ImGui::PushID(i);
     bool en = g_musEnabled[i];
@@ -169,6 +175,7 @@ static void musicPanel() {
     if (i == curIdx && playing) { ImGui::SameLine(); text(BUR, "\xE2\x99\xAA"); }
     ImGui::PopID();
   }
+  if (!TRACKS.empty()) ImGui::EndChild();
   if (TRACKS.empty()) small(MUTED, "No records found in data/music.");
   if (!musicCredit.empty()) { ImGui::Dummy({1, 4 * S}); small(MUTED, "%s", musicCredit.c_str()); }
   endPanel();
@@ -237,10 +244,13 @@ void drawDock() {
   beginPanel("##dock", {A.W - 10 * S, A.H - 10 * S}, {0, 0}, ImGuiWindowFlags_AlwaysAutoResize, {1, 1});
   ImGui::PopStyleVar();
   ImDrawList* dl = ImGui::GetWindowDrawList();
+  // every item sits on one row as tall as the gramophone record, centred on the same line
+  float r = 21 * S, rowH = 2 * r, rowY = ImGui::GetCursorScreenPos().y;
+  auto place = [&](float h) { ImVec2 p{ImGui::GetCursorScreenPos().x, rowY + (rowH - h) / 2}; ImGui::SetCursorScreenPos(p); return p; };
   for (int m = 0; m < MODE_COUNT; m++) {
     if (m) ImGui::SameLine(0, 2 * S);
     ImGui::PushID(m);
-    ImVec2 p = ImGui::GetCursorScreenPos(); p.y += 5 * S; ImGui::SetCursorScreenPos(p);
+    ImVec2 p = place(bs);
     if (ImGui::InvisibleButton("##m", {bs, bs})) setMode(m);
     bool hv = ImGui::IsItemHovered(), on = VIEW.mode == m;
     ImU32 t1 = on ? rgbU(0xe2, 0xc0, 0x6a) : hv ? rgbU(0xfd, 0xf6, 0xe4) : rgbU(0xf4, 0xea, 0xd2), t2 = on ? rgbU(0xb8, 0x8d, 0x34) : hv ? rgbU(0xe6, 0xd4, 0xad) : rgbU(0xd9, 0xc6, 0x9e);
@@ -251,10 +261,10 @@ void drawDock() {
     ImGui::PopID();
   }
   ImGui::SameLine(0, 8 * S);
-  { ImVec2 p = ImGui::GetCursorScreenPos(); dl->AddLine({p.x, p.y + 8 * S}, {p.x, p.y + 34 * S}, rgbU(0xc9, 0xa2, 0x4a, 150)); ImGui::Dummy({1, 1}); }
+  { ImVec2 p = place(26 * S); dl->AddLine({p.x, p.y}, {p.x, p.y + 26 * S}, rgbU(0xc9, 0xa2, 0x4a, 150)); ImGui::Dummy({1, 26 * S}); }
   ImGui::SameLine(0, 8 * S);
   {
-    ImVec2 p = ImGui::GetCursorScreenPos(); p.y += 5 * S; ImGui::SetCursorScreenPos(p);
+    ImVec2 p = place(bs);
     if (ImGui::InvisibleButton("##news", {bs, bs})) { A.newsPanel = !A.newsPanel; if (A.newsPanel) A.musicPanel = false; }
     bool hv = ImGui::IsItemHovered(), on = A.newsMode != NEWS_OFF;
     ImU32 t1 = on ? rgbU(0xe2, 0xc0, 0x6a) : rgbU(0xf4, 0xea, 0xd2), t2 = on ? rgbU(0xb8, 0x8d, 0x34) : rgbU(0xd9, 0xc6, 0x9e);
@@ -267,7 +277,7 @@ void drawDock() {
   }
   ImGui::SameLine(0, 6 * S);
   {
-    float r = 21 * S; ImVec2 p = ImGui::GetCursorScreenPos();
+    ImVec2 p = place(rowH);
     if (ImGui::InvisibleButton("##rec", {r * 2, r * 2})) { A.musicPanel = !A.musicPanel; if (A.musicPanel) A.newsPanel = false; }
     bool hv = ImGui::IsItemHovered();
     if (hv || A.musicPanel) dl->AddCircleFilled({p.x + r, p.y + r}, r + 3 * S, rgbU(217, 180, 90, A.musicPanel ? 120 : 70));
