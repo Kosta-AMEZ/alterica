@@ -63,7 +63,7 @@ if(WIN32)
   if(MSVC)
     target_link_options(Alterica PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup)
   else()
-    target_link_options(Alterica PRIVATE -mwindows -static -static-libgcc -static-libstdc++)
+    target_link_options(Alterica PRIVATE -mwindows -static -static-libgcc -static-libstdc++ -s)
   endif()
 endif()
 

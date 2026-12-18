@@ -7,7 +7,9 @@
 #include <array>
 #include <utility>
 
+#ifndef PI
 constexpr double PI = 3.14159265358979323846;
+#endif
 
 template <class T> inline T clampv(T v, T a, T b) { return v < a ? a : v > b ? b : v; }
 inline double hypot2(double x, double y) { return std::sqrt(x * x + y * y); }

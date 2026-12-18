@@ -1,0 +1,43 @@
+name: Build C++ Windows exe
+
+on:
+  push:
+    branches: [main]
+    paths: ['cpp/**', 'assets/music/**', '.github/workflows/build-cpp.yml']
+  pull_request:
+    paths: ['cpp/**', 'assets/music/**', '.github/workflows/build-cpp.yml']
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S cpp -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release --target Alterica --parallel
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out/Alterica | Out-Null
+          Copy-Item build/Release/Alterica.exe out/Alterica/
+          Copy-Item -Recurse build/Release/data out/Alterica/data
+          Get-ChildItem out/Alterica -Recurse | Measure-Object -Property Length -Sum | ForEach-Object { "Total size: {0:N1} MB" -f ($_.Sum / 1MB) }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Alterica-cpp-windows
+          path: out/
+          if-no-files-found: error
+
+  simtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install raylib build deps
+        run: sudo apt-get update && sudo apt-get install -y libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
+      - name: Build simulation test
+        run: cmake -S cpp -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --target simtest --parallel
+      - name: Run three game years headless
+        working-directory: cpp
+        run: ../build/simtest
