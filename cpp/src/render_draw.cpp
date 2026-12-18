@@ -1,5 +1,7 @@
 // Drawing one frame of the map, the camera, nation labels and picking what is under the pointer.
 #include "render_int.h"
+#include <array>
+#include <map>
 #include "mapfield.h"
 #include "rlgl.h"
 #include <algorithm>
@@ -13,7 +15,8 @@ bool labelsDirty = true;
 static double lastLabels = -1;
 DragLine dragLine;
 
-struct Label { int k; double x, y, ang, size; std::string name; };
+struct Glyph { std::string ch; float x, y, ang; };
+struct Label { int k; double x, y, ang, size; std::string name; std::vector<Glyph> curve; };
 static std::vector<Label> LABELS;
 
 static std::vector<int> fontCodepoints() {
@@ -48,7 +51,7 @@ void init(void (*progress)(const char*, float)) {
   markAll();
 }
 void shutdown() {
-  UnloadTexture(mapTex); UnloadTexture(ovlTex);
+  UnloadTexture(mapTex);
   UnloadFont(fontLabel); UnloadFont(fontSerif); UnloadFont(fontSerifBold); UnloadFont(fontSerifItalic);
 }
 
@@ -88,6 +91,113 @@ Dot* dotAt(double mx, double my) {
 
 // ---------------- nation labels ----------------
 // each name is placed by searching inside the nation's own land for the largest rotated box that fits it, avoiding cities
+// Lay a nation's name along a gentle curve through the middle of its land, like Europa Universalis,
+// letters spread wide like Victoria 2. Works on the label grid (own, Dm); keeps the straight label if
+// the curve would make the name smaller.
+static void curveLabel(Label& L, const std::vector<int8_t>& own, const std::vector<float>& Dm, int LW, int LH, double unit, double straightSize) {
+  int k = L.k, N = LW * LH;
+  // the largest connected piece of the nation
+  std::vector<int> comp(N, -1); int bestComp = -1, bestN = 0, nc = 0;
+  std::vector<int> q;
+  for (int i = 0; i < N; i++) {
+    if (own[i] != k || comp[i] >= 0) continue;
+    q.clear(); q.push_back(i); comp[i] = nc;
+    for (size_t h = 0; h < q.size(); h++) {
+      int c = q[h], x = c % LW, y = c / LW;
+      const int nx[4] = {x - 1, x + 1, x, x}, ny[4] = {y, y, y - 1, y + 1};
+      for (int d = 0; d < 4; d++) { if (nx[d] < 0 || ny[d] < 0 || nx[d] >= LW || ny[d] >= LH) continue; int j = ny[d] * LW + nx[d]; if (own[j] == k && comp[j] < 0) { comp[j] = nc; q.push_back(j); } }
+    }
+    if ((int)q.size() > bestN) { bestN = (int)q.size(); bestComp = nc; }
+    nc++;
+  }
+  if (bestN < 30) return;
+  auto inComp = [&](double x, double y) { int xi = (int)std::lround(x), yi = (int)std::lround(y); return xi >= 0 && yi >= 0 && xi < LW && yi < LH && comp[yi * LW + xi] == bestComp; };
+  auto dmAt = [&](double x, double y) { int xi = (int)std::lround(x), yi = (int)std::lround(y); if (xi < 0 || yi < 0 || xi >= LW || yi >= LH || comp[yi * LW + xi] != bestComp) return 0.f; return Dm[yi * LW + xi]; };
+  // main axis, weighted towards the interior
+  double sw = 0, mx = 0, my = 0;
+  for (int i = 0; i < N; i++) if (comp[i] == bestComp) { double w = Dm[i]; sw += w; mx += w * (i % LW); my += w * (i / LW); }
+  mx /= sw; my /= sw;
+  double sxx = 0, syy = 0, sxy = 0;
+  for (int i = 0; i < N; i++) if (comp[i] == bestComp) { double w = Dm[i], dx = i % LW - mx, dy = i / LW - my; sxx += w * dx * dx; syy += w * dy * dy; sxy += w * dx * dy; }
+  double th = 0.5 * std::atan2(2 * sxy, sxx - syy);
+  th = clampv(th, -0.8, 0.8);
+  double ca = std::cos(th), sa = std::sin(th);
+  // centre line: weighted middle across the land at each step along the axis, fitted by a parabola
+  std::map<int, std::array<double, 3>> bins;   // u -> sum w, sum w*v, max Dm
+  for (int i = 0; i < N; i++) if (comp[i] == bestComp) {
+    double dx = i % LW - mx, dy = i / LW - my, u = dx * ca + dy * sa, v = -dx * sa + dy * ca, w = (double)Dm[i] * Dm[i];
+    auto& b = bins[(int)std::floor(u)]; b[0] += w; b[1] += w * v; b[2] = std::max(b[2], (double)Dm[i]);
+  }
+  double S[5] = {0, 0, 0, 0, 0}, T[3] = {0, 0, 0};
+  for (auto& [u0, b] : bins) {
+    if (b[0] <= 0) continue;
+    double u = u0 + 0.5, v = b[1] / b[0], w = b[2] * b[2];
+    double up = 1; for (int e = 0; e < 5; e++) { S[e] += w * up; if (e < 3) T[e] += w * up * v; up *= u; }
+  }
+  // solve [S0 S1 S2; S1 S2 S3; S2 S3 S4] [c b a] = T
+  double M[3][4] = {{S[0], S[1], S[2], T[0]}, {S[1], S[2], S[3], T[1]}, {S[2], S[3], S[4], T[2]}};
+  for (int c = 0; c < 3; c++) {
+    int piv = c; for (int r = c + 1; r < 3; r++) if (std::abs(M[r][c]) > std::abs(M[piv][c])) piv = r;
+    if (std::abs(M[piv][c]) < 1e-9) return;
+    std::swap(M[c], M[piv]);
+    for (int r = 0; r < 3; r++) if (r != c) { double f = M[r][c] / M[c][c]; for (int j = c; j < 4; j++) M[r][j] -= f * M[c][j]; }
+  }
+  double c0 = M[0][3] / M[0][0], b1 = M[1][3] / M[1][1], a2 = M[2][3] / M[2][2];
+  double umin = bins.begin()->first, umax = bins.rbegin()->first + 1;
+  double half = std::max(1.0, (umax - umin) / 2);
+  a2 = clampv(a2, -0.35 / half, 0.35 / half);           // keep the bend gentle
+  b1 = clampv(b1, -0.6, 0.6);
+  auto pt = [&](double u, double& x, double& y) { double v = a2 * u * u + b1 * u + c0; x = mx + u * ca - v * sa; y = my + u * sa + v * ca; };
+  // the stretch of the curve that stays well inside
+  int bestA = 0, bestB = -1, runA = 0; bool inRun = false;
+  std::vector<double> us; for (double u = umin; u <= umax; u += 0.5) us.push_back(u);
+  for (int i = 0; i <= (int)us.size(); i++) {
+    double x = 0, y = 0; bool ok = false;
+    if (i < (int)us.size()) { pt(us[i], x, y); ok = dmAt(x, y) >= 1.5f; }
+    if (ok && !inRun) { inRun = true; runA = i; }
+    if (!ok && inRun) { inRun = false; if (i - 1 - runA > bestB - bestA) { bestA = runA; bestB = i - 1; } }
+  }
+  if (bestB - bestA < 6) return;
+  // glyph widths at size 1
+  std::vector<std::string> chars; std::vector<double> adv; double natural = 0;
+  for (size_t i = 0; i < L.name.size();) {
+    int len = 1; unsigned char c = (unsigned char)L.name[i]; if (c >= 0xC0) len = c >= 0xE0 ? 3 : 2;
+    chars.push_back(L.name.substr(i, len)); i += len;
+    double w = MeasureTextEx(fontLabel, chars.back().c_str(), 96, 0).x / 96.0;
+    adv.push_back(w); natural += w;
+  }
+  int n = (int)chars.size(); if (n < 2) return;
+  double bestS = 0; std::vector<Glyph> bestG;
+  for (double frac : {0.92, 0.8, 0.68, 0.56, 0.45}) {
+    double ua = us[bestA], ub = us[bestB], mid = (ua + ub) / 2, hl = (ub - ua) / 2 * frac;
+    double u0 = mid - hl, u1 = mid + hl;
+    // arc length table
+    const int K = 64; double ax[K + 1], ay[K + 1], al[K + 1]; al[0] = 0;
+    double minD = 1e9;
+    for (int j = 0; j <= K; j++) { pt(u0 + (u1 - u0) * j / K, ax[j], ay[j]); if (j) al[j] = al[j - 1] + std::hypot(ax[j] - ax[j - 1], ay[j] - ay[j - 1]); minD = std::min(minD, (double)dmAt(ax[j], ay[j])); }
+    double arc = al[K];
+    double sz = std::min({(minD - 0.4) / 0.36, arc / (natural * 1.15), 9.0});
+    for (int tries = 0; tries < 6 && sz > 0.8; tries++, sz *= 0.88) {
+      // letters spread over the arc, but never further apart than one letter height
+      double textW = natural * sz, gap = std::min(sz * 0.9, (arc - textW) / std::max(1, n - 1)); gap = std::max(gap, sz * 0.12);
+      double total = textW + gap * (n - 1), pos = (arc - total) / 2;
+      std::vector<Glyph> G2; bool ok = true;
+      for (int i = 0; i < n && ok; i++) {
+        double c = pos + adv[i] * sz / 2; pos += adv[i] * sz + gap;
+        int j = 0; while (j < K && al[j + 1] < c) j++;
+        double f = al[j + 1] > al[j] ? (c - al[j]) / (al[j + 1] - al[j]) : 0;
+        double gx = ax[j] + (ax[j + 1] - ax[j]) * f, gy = ay[j] + (ay[j + 1] - ay[j]) * f;
+        double ang = std::atan2(ay[j + 1] - ay[j], ax[j + 1] - ax[j]), tc = std::cos(ang), ts = std::sin(ang);
+        double hw = adv[i] * sz / 2, hh = 0.36 * sz;
+        for (double t : {-hw, 0.0, hw}) for (double o : {-hh, 0.0, hh}) if (!inComp(gx + tc * t - ts * o, gy + ts * t + tc * o)) ok = false;
+        G2.push_back({chars[i], (float)((gx + 0.5) * unit), (float)((gy + 0.5) * unit), (float)ang});
+      }
+      if (ok) { if (sz > bestS) { bestS = sz; bestG = G2; } break; }
+    }
+  }
+  if (bestS >= straightSize * 0.85 && !bestG.empty()) { L.curve = bestG; L.size = bestS * unit; }
+}
+
 static void computeLabels() {
   LABELS.clear();
   if (!G) return;
@@ -150,7 +260,9 @@ static void computeLabels() {
     }
     if (!found) { bx = picks[0].first; by = picks[0].second; ba = 0; bsz = 0.9; }
     double unit = LG * CELL;
-    LABELS.push_back({k, (bx + 0.5) * unit, (by + 0.5) * unit, ba, bsz * unit, name});
+    Label L{k, (bx + 0.5) * unit, (by + 0.5) * unit, ba, bsz * unit, name, {}};
+    curveLabel(L, own, Dm, LW, LH, unit, bsz);
+    LABELS.push_back(std::move(L));
   }
 }
 
@@ -205,6 +317,7 @@ void drawFrame(int W, int H, double now, bool animate, double interp, float uiSc
   uiZoomScale = uiScale;
   rlDisableBackfaceCulling();
   ClearBackground(Color{0xc9, 0xd2, 0xd7, 255});
+  flushOverlay(now);   // control changes first, so the map repaint below sees them
   flushMap(now);
   if (bordersDirty) buildBorderMeshes();
   const double z = VIEW.z, zc = z / uiScale;
@@ -223,6 +336,8 @@ void drawFrame(int W, int H, double now, bool animate, double interp, float uiSc
     drawLines(stateM, Color{45, 32, 20, 115}, std::max(1.0, 0.8 / zc), 1);
     drawLines(ctryM, Color{240, 230, 205, 89}, std::max(3.6, 2.6 / zc), 1);
     drawLines(ctryM, Color{18, 10, 6, 242}, std::max(2.1, 1.45 / zc), 1);
+    // original borders across occupied land stay as dotted lines until a peace makes them official
+    { float ds[3] = {(float)std::max(1.2, 2.2 / zc), (float)std::max(3.6, 5.5 / zc), 0}; drawLines(ctryOccM, Color{18, 10, 6, 230}, std::max(1.8, 1.6 / zc), 1, ds); }
     drawLines(wildM, Color{18, 10, 6, 242}, std::max(2.1, 1.45 / zc), 1);
   };
   if (!G) {
@@ -231,11 +346,6 @@ void drawFrame(int W, int H, double now, bool animate, double interp, float uiSc
     EndMode2D();
     return;
   }
-  flushOverlay(now);
-  rlDrawRenderBatchActive();
-  BeginBlendMode(BLEND_ALPHA_PREMULTIPLY);
-  DrawTexturePro(ovlTex, {0, 0, (float)ovlTex.width, (float)ovlTex.height}, {0, 0, (float)(GW * CELL), (float)(GH * CELL)}, {0, 0}, 0, WHITE);
-  EndBlendMode();
   vectors(animate);
   // front lines
   drawLines(frontM, Color{25, 12, 6, 204}, std::max(2.6 / zc, 1.5), 1, nullptr, false);
@@ -246,12 +356,24 @@ void drawFrame(int W, int H, double now, bool animate, double interp, float uiSc
   if (VIEW.hover >= 0 && VIEW.hover != VIEW.sel && zc > 0.5) drawProvOutline(VIEW.hover, Color{255, 255, 255, 89}, 1.5 / zc);
   // nation names
   if (labelsDirty && now - lastLabels > 0.6) { computeLabels(); labelsDirty = false; lastLabels = now; }
-  if (zc < 0.95) {
-    double alpha = clampv((0.95 - zc) / 0.35, 0.0, 1.0);
+  // dark letters with a pale outline, full strength when zoomed out and fading as you zoom in
+  if (zc < 1.15) {
+    double alpha = clampv((1.15 - zc) / 0.4, 0.0, 1.0);
+    Color fill{28, 20, 14, (unsigned char)(0.9 * alpha * 255)}, halo{244, 236, 214, (unsigned char)(0.55 * alpha * 255)};
     for (auto& L : LABELS) {
-      float size = (float)L.size, sp = size * 0.26f;
-      haloText(fontLabel, L.name.c_str(), {(float)L.x, (float)L.y}, size, sp, (float)L.ang, Color{30, 22, 16, (unsigned char)(0.82 * alpha * 255)},
-               Color{240, 232, 212, (unsigned char)(0.35 * alpha * 255)}, size * 0.045f);
+      float size = (float)L.size;
+      if (L.curve.empty()) {
+        float sp = size * 0.26f;
+        haloText(fontLabel, L.name.c_str(), {(float)L.x, (float)L.y}, size, sp, (float)L.ang, fill, halo, size * 0.07f);
+        haloText(fontLabel, L.name.c_str(), {(float)L.x + size * 0.025f, (float)L.y}, size, sp, (float)L.ang, fill, Color{0, 0, 0, 0}, 0);
+        continue;
+      }
+      for (auto& g : L.curve) haloText(fontLabel, g.ch.c_str(), {g.x, g.y}, size, 0, g.ang, Color{0, 0, 0, 0}, halo, size * 0.07f);
+      for (auto& g : L.curve) {
+        haloText(fontLabel, g.ch.c_str(), {g.x, g.y}, size, 0, g.ang, fill, Color{0, 0, 0, 0}, 0);
+        // a second pass a hair to the side makes the thin capitals read bolder
+        haloText(fontLabel, g.ch.c_str(), {g.x + std::cos(g.ang) * size * 0.025f, g.y + std::sin(g.ang) * size * 0.025f}, size, 0, g.ang, fill, Color{0, 0, 0, 0}, 0);
+      }
     }
   }
   // routes of the player's armies
@@ -312,24 +434,26 @@ void drawFrame(int W, int H, double now, bool animate, double interp, float uiSc
   }
   EndMode2D();
   // city and province names, in screen space
-  if (zc >= 1.5) {
-    float fs = 11 * uiScale;
+  // province names: upright and dark with a pale outline, a step smaller and lighter than city names
+  if (zc >= 1.2) {
+    float fs = 12.5f * uiScale;
+    unsigned char a = (unsigned char)(255 * clampv((zc - 1.2) / 0.25, 0.0, 1.0));
+    Color fill{58, 42, 26, (unsigned char)(a * 0.92)}, halo{244, 237, 218, (unsigned char)(a * 0.8)};
     for (int p = 0; p < NP; p++) {
-      if (isCityProv(p) && false) continue;
       bool hasCity = false; for (auto& ct : cities) if (ct.p == p) { hasCity = true; break; }
       if (hasCity) continue;
       Vector2 s = toScreen(provs[p].cx + 0.5, provs[p].cy + 0.5);
-      if (s.x < -60 || s.y < -30 || s.x > W + 60 || s.y > H + 30) continue;
-      haloText(fontSerifItalic, provs[p].name.c_str(), {s.x, s.y + 16 * uiScale}, fs, 0, 0, Color{45, 32, 20, 204}, Color{240, 232, 212, 153}, 1.5f * uiScale);
+      if (s.x < -80 || s.y < -30 || s.x > W + 80 || s.y > H + 30) continue;
+      haloText(fontSerif, provs[p].name.c_str(), {s.x, s.y + 16 * uiScale}, fs, 0.3f * uiScale, 0, fill, halo, 1.7f * uiScale);
     }
   }
   if (zc >= 0.5) {
-    float fs = (zc > 1.5 ? 13 : 11) * uiScale;
+    float fs = (zc > 1.2 ? 15 : 12) * uiScale;
     for (auto& ct : cities) {
       Vector2 s = toScreen(ct.x, ct.y);
       if (s.x < -60 || s.y < -30 || s.x > W + 60 || s.y > H + 30) continue;
       float yy = s.y - cs * (float)z - 9 * uiScale;
-      haloText(fontSerifBold, ct.name.c_str(), {s.x, yy}, fs, 0, 0, ct.cap ? hexc(0x5e1018) : hexc(0x24180e), Color{242, 234, 214, 217}, 1.6f * uiScale);
+      haloText(fontSerifBold, ct.name.c_str(), {s.x, yy}, fs, 0, 0, ct.cap ? hexc(0x5e1018) : hexc(0x1c130a), Color{246, 239, 220, 235}, 1.9f * uiScale);
     }
   }
 }

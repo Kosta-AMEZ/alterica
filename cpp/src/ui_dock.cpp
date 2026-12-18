@@ -226,6 +226,7 @@ static void newsPanel() {
     ImGui::PopID();
   }
   if (!shown) small(MUTED, "No editions yet.");
+  else ImGui::Dummy({0, 0});   // the last row moved the cursor by hand; give it an item to close on
   ImGui::EndChild();
   endPanel();
 }

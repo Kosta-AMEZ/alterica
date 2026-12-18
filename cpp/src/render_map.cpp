@@ -1,5 +1,5 @@
 // The painted map: a terrain raster built once at start-up, coloured per map mode into one big texture,
-// and the soft occupation tint drawn over it.
+// with land held by an enemy painted in the enemy's colour.
 #include "render_int.h"
 #include "mapfield.h"
 #include <algorithm>
@@ -24,8 +24,6 @@ namespace R {
 std::vector<uint8_t> TER_RGB, SH8, INK8;
 std::vector<uint8_t> MAPPX;          // RGBA, full map
 Texture2D mapTex{};
-std::vector<uint8_t> OVLPX;          // RGBA, twice the control grid
-Texture2D ovlTex{};
 bool mapAllDirty = true;
 static double lastMapFlush = -1, lastOvl = -1;
 static int lastMode = -1, lastViewer = -2, lastHi = -2;
@@ -212,6 +210,71 @@ static void prepModeColors() {
   }
 }
 
+std::vector<int8_t> FLAB;     // NC*3 controller labels, best first (-1 none)
+std::vector<float> FVAL;      // NC*3 weights
+static std::vector<uint64_t> PMASK;   // per province: controllers holding any of its cells
+static RGB OCCCOL[64];
+static bool occPaint = false;          // only the political and diplomatic modes repaint occupied land
+static int occMode = -1, occViewer = -2, occHi = -2;
+
+static void fieldCell(int c) {
+  int x = c % GW, y = c / GW;
+  int labs[9]; float val[9]; int n = 0; float tot = 0;
+  for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) {
+    int nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue;
+    int l = CTRL[ny * GW + nx] - 1; if (l < 0) continue;
+    float k = (dx == 0 && dy == 0) ? 4.f : (dx == 0 || dy == 0) ? 2.f : 1.f; tot += k;
+    int i = 0; while (i < n && labs[i] != l) i++;
+    if (i == n) { labs[n] = l; val[n] = 0; n++; }
+    val[i] += k;
+  }
+  int own = CTRL[c] - 1;
+  for (int i = 0; i < n; i++) val[i] = 0.5f * val[i] / tot + (labs[i] == own ? 0.5f : 0.f);
+  for (int k = 0; k < 3; k++) {
+    int b = -1; for (int i = 0; i < n; i++) if (val[i] >= 0 && (b < 0 || val[i] > val[b])) b = i;
+    FLAB[c * 3 + k] = b < 0 ? -1 : (int8_t)labs[b]; FVAL[c * 3 + k] = b < 0 ? 0.f : val[b];
+    if (b >= 0) val[b] = -1;
+  }
+}
+static inline float fv(int c, int l) {
+  const int8_t* L = &FLAB[c * 3];
+  return L[0] == l ? FVAL[c * 3] : L[1] == l ? FVAL[c * 3 + 1] : L[2] == l ? FVAL[c * 3 + 2] : 0.f;
+}
+static void fieldRows(int y0, int y1, void*) { for (int c = y0 * GW; c < y1 * GW; c++) fieldCell(c); }
+static void buildMasks() {
+  PMASK.assign(NP, 0);
+  for (int p = 0; p < NP; p++) PMASK[p] = 1ull << OWNI[p];
+  for (int c = 0; c < NC; c++) { int p = cellProv[c], l = CTRL[c] - 1; if (p >= 0 && l >= 0) PMASK[p] |= 1ull << l; }
+}
+// the controller painted at map pixel (x, y) of province p, or -1 when it is the owner's
+static inline int occPix(int x, int y, int p) {
+  uint64_t m = PMASK[p], own = 1ull << OWNI[p];
+  if (!(m & ~own)) return -1;
+  double fx = (x + 0.5) / CELL - 0.5, fy = (y + 0.5) / CELL - 0.5;
+  int x0 = (int)std::floor(fx), y0 = (int)std::floor(fy); float ax = (float)(fx - x0), ay = (float)(fy - y0);
+  int xa = clampv(x0, 0, GW - 1), xb = clampv(x0 + 1, 0, GW - 1), ya = clampv(y0, 0, GH - 1), yb = clampv(y0 + 1, 0, GH - 1);
+  int cs[4] = {ya * GW + xa, ya * GW + xb, yb * GW + xa, yb * GW + xb};
+  float ws[4] = {(1 - ax) * (1 - ay), ax * (1 - ay), (1 - ax) * ay, ax * ay};
+  int best = -1; float bv = -1;
+  for (int l = 0; l < NA; l++) {
+    if (!(m >> l & 1)) continue;
+    float v = ws[0] * fv(cs[0], l) + ws[1] * fv(cs[1], l) + ws[2] * fv(cs[2], l) + ws[3] * fv(cs[3], l);
+    if (v > bv) { bv = v; best = l; }
+  }
+  return best == OWNI[p] ? -1 : best;
+}
+static void prepOccColors() {
+  int viewer = viewerNow();
+  occPaint = G && (VIEW.mode == MODE_POLITICAL || VIEW.mode == MODE_DIPLOMATIC);
+  for (int x = 0; x < NA && x < 64; x++) {
+    RGB c;
+    if (VIEW.mode == MODE_DIPLOMATIC) { RGB d = diploColor(viewer, x); c = {d.r * 0.7f + 226 * 0.3f, d.g * 0.7f + 216 * 0.3f, d.b * 0.7f + 194 * 0.3f}; }
+    else c = ccol(x);
+    if (VIEW.hi >= 0 && x != VIEW.hi && VIEW.mode == MODE_POLITICAL) { float l = (c.r + c.g + c.b) / 3; c = {l * 0.35f + 55, l * 0.35f + 55, l * 0.35f + 58}; }
+    OCCCOL[x] = c;
+  }
+}
+
 struct RegionCtx { int x0, y0, x1, y1; };
 static void regionRows(int r0, int r1, void* vctx) {
   RegionCtx& Rg = *(RegionCtx*)vctx;
@@ -221,6 +284,7 @@ static void regionRows(int r0, int r1, void* vctx) {
     if (id >= 2 && MODEA[id] > 0) {
       int fl = FLAGS[i], k = id * 3; float rl = SH8[i] / 128.f;
       float cr = MODECOL[k], cg = MODECOL[k + 1], cb = MODECOL[k + 2];
+      if (occPaint && G) { int oc = occPix(x, y, id - 2); if (oc >= 0) { cr = OCCCOL[oc].r; cg = OCCCOL[oc].g; cb = OCCCOL[oc].b; } }
       float s2 = MODESH2[id];
       if (s2 > 0 && (((x - y) % 18) + 18) % 18 < 18 * std::min(0.5f, std::max(0.18f, s2))) { cr = MODECOL2[k]; cg = MODECOL2[k + 1]; cb = MODECOL2[k + 2]; }
       const TerrainDef& td = terrains[INK8[i]];
@@ -282,62 +346,76 @@ void flushMap(double now) {
   bordersDirty = true; labelsDirty = true;
 }
 
-// ---------------- occupation tint ----------------
-static RGB OVL_COL[64];
-static void ovlPrepColors() {
-  int viewer = viewerNow();
-  for (int x = 0; x < NA; x++) OVL_COL[x] = VIEW.mode == MODE_DIPLOMATIC ? diploColor(viewer, x) : ccol(x);
-}
-static inline int occAt(int gx, int gy) {
-  gx = clampv(gx, 0, GW - 1); gy = clampv(gy, 0, GH - 1);
-  int c = gy * GW + gx, p = cellProv[c], x = CTRL[c] - 1;
-  return p < 0 || x < 0 || x == OWNI[p] ? -1 : x;
-}
-static void ovlRegion(int cx0, int cy0, int cx1, int cy1) {
-  int OW = GW * 2, OH = GH * 2;
-  int u0 = std::max(0, cx0 * 2 - 2), v0 = std::max(0, cy0 * 2 - 2), u1 = std::min(OW - 1, cx1 * 2 + 3), v1 = std::min(OH - 1, cy1 * 2 + 3);
-  for (int v = v0; v <= v1; v++) {
-    double fy = (v + 0.5) / 2 - 0.5; int y0 = (int)std::floor(fy); double ay = fy - y0;
-    int my = std::min(MH - 1, v * 2 + 1);
-    for (int u = u0; u <= u1; u++) {
-      uint8_t* o = &OVLPX[((size_t)v * OW + u) * 4];
-      int mx = std::min(MW - 1, u * 2 + 1);
-      if (IDS[my * MW + mx] < 2) { o[0] = o[1] = o[2] = o[3] = 0; continue; }
-      double fx = (u + 0.5) / 2 - 0.5; int x0 = (int)std::floor(fx); double ax = fx - x0;
-      int vals[4] = {occAt(x0, y0), occAt(x0 + 1, y0), occAt(x0, y0 + 1), occAt(x0 + 1, y0 + 1)};
-      if (vals[0] < 0 && vals[1] < 0 && vals[2] < 0 && vals[3] < 0) { o[0] = o[1] = o[2] = o[3] = 0; continue; }
-      double wts[4] = {(1 - ax) * (1 - ay), ax * (1 - ay), (1 - ax) * ay, ax * ay};
-      int best = -1; double bw = 0;
-      for (int i = 0; i < 4; i++) { if (vals[i] < 0) continue; double w = 0; for (int j = 0; j < 4; j++) if (vals[j] == vals[i]) w += wts[j]; if (w > bw) { bw = w; best = vals[i]; } }
-      if (best < 0 || bw < 0.5) { o[0] = o[1] = o[2] = o[3] = 0; continue; }
-      // stored premultiplied-free; drawn with alpha 105/255
-      o[0] = u8(OVL_COL[best].r * 105 / 255); o[1] = u8(OVL_COL[best].g * 105 / 255); o[2] = u8(OVL_COL[best].b * 105 / 255); o[3] = 105;   // premultiplied
-    }
+// ---------------- occupation ----------------
+// Land an enemy holds is painted in the enemy's colour, like War of Dots. The control grid is coarse
+// (one cell is CELL map pixels), so each cell gets a smooth weight for up to three controllers: half
+// its own controller, half a 3x3 blur. A map pixel takes whichever of its province's controllers
+// weighs most there (bilinear between cell centres), which gives soft rounded edges instead of steps.
+// The front lines trace the same weights, so lines and colours meet.
+// map tiles touched by control changes are repainted and sent up on their own
+constexpr int TILE = 128;
+static std::vector<uint8_t> tileMark;
+static std::vector<int> tileList;
+static void tileRows(int t0, int t1, void*) {
+  int TW = (MW + TILE - 1) / TILE;
+  for (int t = t0; t < t1; t++) {
+    int tx = tileList[t] % TW, ty = tileList[t] / TW;
+    RegionCtx Rg{tx * TILE, ty * TILE, std::min(MW, tx * TILE + TILE) - 1, std::min(MH, ty * TILE + TILE) - 1};
+    regionRows(0, Rg.y1 - Rg.y0 + 1, &Rg);
   }
-  // upload whole rows of the touched band
-  Rectangle rc{0, (float)v0, (float)OW, (float)(v1 - v0 + 1)};
-  UpdateTextureRec(ovlTex, rc, &OVLPX[(size_t)v0 * OW * 4]);
 }
+static void repaintTiles() {
+  if (tileList.empty()) return;
+  MF::parallelRows((int)tileList.size(), tileRows, nullptr);
+  int TW = (MW + TILE - 1) / TILE;
+  std::vector<uint8_t> buf((size_t)TILE * TILE * 4);
+  for (int t : tileList) {
+    int x0 = (t % TW) * TILE, y0 = (t / TW) * TILE, w = std::min(MW - x0, TILE), h = std::min(MH - y0, TILE);
+    for (int y = 0; y < h; y++) std::memcpy(&buf[(size_t)y * w * 4], &MAPPX[((size_t)(y0 + y) * MW + x0) * 4], (size_t)w * 4);
+    UpdateTextureRec(mapTex, {(float)x0, (float)y0, (float)w, (float)h}, buf.data());
+  }
+  GenTextureMipmaps(&mapTex);
+}
+
 void initOverlay() {
-  OVLPX.assign((size_t)GW * 2 * GH * 2 * 4, 0);
-  Image img{OVLPX.data(), GW * 2, GH * 2, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8};
-  ovlTex = LoadTextureFromImage(img);
-  SetTextureFilter(ovlTex, TEXTURE_FILTER_BILINEAR);
-  SetTextureWrap(ovlTex, TEXTURE_WRAP_CLAMP);
+  FLAB.assign((size_t)NC * 3, -1); FVAL.assign((size_t)NC * 3, 0.f);
+  PMASK.assign(NP, 0);
+  tileMark.assign((size_t)((MW + TILE - 1) / TILE) * ((MH + TILE - 1) / TILE), 0);
 }
-static int lastOvlMode = -1, lastOvlViewer = -2;
 void flushOverlay(double now) {
   if (!G) return;
   int viewer = viewerNow();
-  if (VIEW.mode != lastOvlMode || viewer != lastOvlViewer) { ctrlAllDirty = true; lastOvlMode = VIEW.mode; lastOvlViewer = viewer; }
-  if ((frontsDirty || !ctrlDirty.empty() || ctrlAllDirty) && now - lastFront > 0.25) { frontsDirty = false; lastFront = now; buildFronts(); }
-  if (ctrlAllDirty) { ovlPrepColors(); ovlRegion(0, 0, GW - 1, GH - 1); ctrlAllDirty = false; ctrlDirty.clear(); lastOvl = now; return; }
-  if (ctrlDirty.empty() || now - lastOvl < 0.09) return;
-  ovlPrepColors();
-  int x0 = GW, y0 = GH, x1 = 0, y1 = 0;
-  for (int c : ctrlDirty) { int x = c % GW, y = c / GW; x0 = std::min(x0, x); x1 = std::max(x1, x); y0 = std::min(y0, y); y1 = std::max(y1, y); }
-  ctrlDirty.clear(); lastOvl = now;
-  ovlRegion(x0, y0, x1, y1);
+  if (VIEW.mode != occMode || viewer != occViewer || VIEW.hi != occHi) { occMode = VIEW.mode; occViewer = viewer; occHi = VIEW.hi; prepOccColors(); frontsDirty = true; }
+  if (ctrlAllDirty) {
+    MF::parallelRows(GH, fieldRows, nullptr); buildMasks(); prepOccColors();
+    ctrlAllDirty = false; ctrlDirty.clear(); mapAllDirty = true; frontsDirty = true; lastOvl = now;
+  } else if (!ctrlDirty.empty() && now - lastOvl >= 0.15) {
+    static std::vector<int> stamp; static int st = 0;
+    if ((int)stamp.size() != NC) stamp.assign(NC, 0);
+    st++;
+    std::vector<int> cells;
+    int TW = (MW + TILE - 1) / TILE, TH = (MH + TILE - 1) / TILE;
+    tileList.clear();
+    for (int c : ctrlDirty) {
+      int x = c % GW, y = c / GW;
+      for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) {
+        int nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue;
+        int cc = ny * GW + nx; if (stamp[cc] != st) { stamp[cc] = st; cells.push_back(cc); }
+      }
+      int px0 = std::max(0, (x - 2) * CELL) / TILE, px1 = std::min(MW - 1, (x + 3) * CELL) / TILE;
+      int py0 = std::max(0, (y - 2) * CELL) / TILE, py1 = std::min(MH - 1, (y + 3) * CELL) / TILE;
+      for (int ty = py0; ty <= py1 && ty < TH; ty++) for (int tx = px0; tx <= px1 && tx < TW; tx++) {
+        int t = ty * TW + tx; if (!tileMark[t]) { tileMark[t] = 1; tileList.push_back(t); }
+      }
+    }
+    for (int c : cells) fieldCell(c);
+    buildMasks();
+    ctrlDirty.clear(); lastOvl = now; frontsDirty = true;
+    if (occPaint && !mapAllDirty) { if (MODECOL.empty()) prepModeColors(); repaintTiles(); }
+    for (int t : tileList) tileMark[t] = 0;
+    tileList.clear();
+  }
+  if (frontsDirty && now - lastFront > 0.25) { frontsDirty = false; lastFront = now; buildFronts(); }
 }
 
 void markAll() { mapAllDirty = true; ctrlAllDirty = true; bordersDirty = true; labelsDirty = true; frontsDirty = true; }

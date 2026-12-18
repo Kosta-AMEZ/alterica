@@ -501,7 +501,25 @@ static void autoShots() {
     case 486: shot("16_menu.png"); A.modal = MODAL_HELP; break;
     case 492: shot("17_help.png"); A.modal = MODAL_SAVE; break;
     case 498: shot("18_save.png"); A.modal = MODAL_NONE; if (!G->wars.empty()) A.warOpen = G->wars.front()->id; break;
-    case 504: shot("19_war.png"); A.quit = true; break;
+    case 504: {
+      shot("19_war.png"); A.warOpen = -1; A.leftKind = LEFT_NONE;
+      // look at the biggest stretch of occupied land
+      int best = -1, bn = 0;
+      for (int p = 0; p < NP; p++) { int n = 0; for (int c = 0; c < NC; c++) if (cellProv[c] == p && CTRL[c] - 1 != OWNI[p]) n++; if (n > bn) { bn = n; best = p; } }
+      if (best >= 0) { VIEW.z = 2.2 * S; VIEW.x = provs[best].cx - A.W / 2 / VIEW.z; VIEW.y = provs[best].cy - A.H / 2 / VIEW.z; }
+      break;
+    }
+    case 512: { shot("20_front.png"); double cx = VIEW.x + A.W / 2 / VIEW.z, cy = VIEW.y + A.H / 2 / VIEW.z; VIEW.z *= 0.45; VIEW.x = cx - A.W / 2 / VIEW.z; VIEW.y = cy - A.H / 2 / VIEW.z; R::clampView(A.W, A.H); break; }
+    case 520: shot("21_front_wide.png"); R::fitView(A.W, A.H); break;
+    case 528: shot("22_overview.png"); A.newsPanel = true; break;
+    case 536: {
+      shot("23_news_panel.png"); A.newsPanel = false;
+      Dot* first = nullptr;
+      for (auto& d : G->dots) if (d->oi == G->player && VIEW.selDots.size() < 5) { VIEW.selDots.insert(d->id); if (!first) first = d.get(); }
+      if (first) { VIEW.z = 1.45 * S; VIEW.x = first->x - A.W / 2 / VIEW.z; VIEW.y = first->y - A.H / 2 / VIEW.z; R::clampView(A.W, A.H); }
+      break;
+    }
+    case 544: shot("24_selected.png"); A.quit = true; break;
   }
 }
 
@@ -534,6 +552,8 @@ int runApp() {
   rlImGuiSetLoadFontsCallback(UI::loadFonts);
   rlImGuiSetup(false);
   ImGui::GetIO().IniFilename = nullptr;
+  // a layout slip must never put a debug box in front of players; it still goes to the debug log
+  ImGui::GetIO().ConfigErrorRecoveryEnableTooltip = false;
   UI::setupStyle();
   installHooks();
   musicInit();

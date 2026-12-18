@@ -442,17 +442,8 @@ static void divBar() {
   same(14 * S); text(INK, "Men"); same(); meter(hp / 100, rgbU(0x5f, 0xd3, 0x5f), 90 * S); same();
   text(INK, "%s / %s", withCommas(men).c_str(), withCommas((long long)(sel.size() * def.dotMen)).c_str());
   if (eng) { same(10 * S); text(NEG, "%d in battle", eng); }
-  same(14 * S); small(MUTED, "Right-click: move \xC2\xB7 right-drag: form a line");
+  same(14 * S); ImGui::PushFont(nullptr, 13.0f); text(MUTED, "Right-click: move \xC2\xB7 right-drag: form a line"); ImGui::PopFont();
   if (button("Halt")) for (Dot* d : sel) d->path.clear();
-  same();
-  if (button("Retreat to nearest city")) {
-    auto own = citiesOf(pl, true);
-    for (Dot* d : sel) if (!own.empty()) {
-      int b = own[0]; double bd = 1e9;
-      for (int ci : own) { double q = std::hypot(cities[ci].x - d->x, cities[ci].y - d->y); if (q < bd) { bd = q; b = ci; } }
-      orderDot(d, cities[b].x + (GetRandomValue(-500, 500) / 100.0), cities[b].y + (GetRandomValue(-500, 500) / 100.0));
-    }
-  }
   same(); if (button("Deselect")) VIEW.selDots.clear();
   same(); if (button("Disband", B_RED)) A.modal = MODAL_DISBAND;
   endPanel();

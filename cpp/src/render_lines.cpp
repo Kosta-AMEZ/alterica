@@ -134,7 +134,7 @@ std::vector<LinePt> rdp(const std::vector<LinePt>& pts, double eps) {
 }
 
 // ---------------- borders and rivers ----------------
-LineMesh coastM, wildM, provM, stateM, ctryM, frontM, riverM, hiM;
+LineMesh coastM, wildM, provM, stateM, ctryM, ctryOccM, frontM, riverM, hiM;
 std::vector<std::vector<std::vector<LinePt>>> POUTS;
 struct SB { int a, b, kind; std::vector<LinePt> sp; };   // kind 0 coast, 1 wild, 2 province
 static std::vector<SB> SBORD;
@@ -180,48 +180,121 @@ void initVectors() {
   bordersDirty = true;
 }
 static int ownerOfId(int id) { return id >= 2 ? (G ? G->owner[id - 2] : provs[id - 2].owner) : -1; }
+// is the land around map point (x, y) held by someone other than its owner?
+static bool occupiedNear(float x, float y) {
+  if (!G || CTRL.empty()) return false;
+  int cx = clampv((int)(x / CELL), 0, GW - 1), cy = clampv((int)(y / CELL), 0, GH - 1);
+  for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) {
+    int nx = cx + dx, ny = cy + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue;
+    int c = ny * GW + nx, p = cellProv[c], l = CTRL[c] - 1;
+    if (p >= 0 && l >= 0 && l != OWNI[p]) return true;
+  }
+  return false;
+}
 void buildBorderMeshes() {
-  provM.clear(); stateM.clear(); ctryM.clear();
+  provM.clear(); stateM.clear(); ctryM.clear(); ctryOccM.clear();
   for (const auto& r : SBORD) {
     if (r.kind != 2) continue;
     bool same = ownerOfId(r.a) == ownerOfId(r.b);
-    LineMesh& M = !same ? ctryM : (PSTATE[r.a - 2] != PSTATE[r.b - 2] ? stateM : provM);
-    M.add(r.sp);
+    if (same) { (PSTATE[r.a - 2] != PSTATE[r.b - 2] ? stateM : provM).add(r.sp); continue; }
+    // a nation's border: solid where both sides hold their own land, dotted where it is occupied
+    std::vector<LinePt> run; bool runOcc = false;
+    for (size_t i = 0; i < r.sp.size(); i++) {
+      bool o = occupiedNear(r.sp[i].x, r.sp[i].y);
+      if (i == 0) runOcc = o;
+      if (o != runOcc) { run.push_back(r.sp[i]); (runOcc ? ctryOccM : ctryM).add(run); run.clear(); runOcc = o; }
+      run.push_back(r.sp[i]);
+    }
+    if (run.size() > 1) (runOcc ? ctryOccM : ctryM).add(run);
   }
-  provM.upload(); stateM.upload(); ctryM.upload();
+  provM.upload(); stateM.upload(); ctryM.upload(); ctryOccM.upload();
   bordersDirty = false;
 }
 
 // ---------------- front lines between nations at war ----------------
-void buildFronts() {
-  std::unordered_map<int, std::vector<int>> adj; int ne = 0;
-  auto Vx = [](int x, int y) { return y * (GW + 1) + x; };
-  auto add = [&](int a, int b) { adj[a].push_back(b); adj[b].push_back(a); ne++; };
-  for (int y = 0; y < GH; y++) for (int x = 0; x < GW; x++) {
-    int c = y * GW + x, a = CTRL[c] - 1; if (a < 0) continue;
-    if (x + 1 < GW) { int b = CTRL[c + 1] - 1; if (b >= 0 && b != a && WARM[a * NA + b]) add(Vx(x + 1, y), Vx(x + 1, y + 1)); }
-    if (y + 1 < GH) { int b = CTRL[c + GW] - 1; if (b >= 0 && b != a && WARM[a * NA + b]) add(Vx(x, y + 1), Vx(x + 1, y + 1)); }
-  }
-  frontM.clear();
-  if (!ne) { frontM.upload(); return; }
-  std::unordered_map<long long, bool> used;
-  auto ek = [](int a, int b) { return a < b ? (long long)a * 10000000LL + b : (long long)b * 10000000LL + a; };
-  std::vector<int> starts; for (auto& kv : adj) starts.push_back(kv.first);
-  std::sort(starts.begin(), starts.end());
-  std::stable_sort(starts.begin(), starts.end(), [&](int a, int b) { return (adj[a].size() == 2) < (adj[b].size() == 2); });
-  int W1 = GW + 1; double sc = CELL;
-  for (int s : starts) for (int n0 : adj[s]) {
-    if (used.count(ek(s, n0))) continue;
-    std::vector<int> line{s}; int cur = s, nxt = n0;
-    for (;;) {
-      used[ek(cur, nxt)] = true; line.push_back(nxt);
-      int cand = -1; for (int v : adj[nxt]) if (!used.count(ek(nxt, v))) { cand = v; break; }
-      if (cand < 0) break; cur = nxt; nxt = cand;
+// Marching squares over the smooth control weights (see render_map.cpp): wherever two controllers at
+// war meet, the line runs where their weights are equal, so it hugs the painted land and closes
+// right around pockets of encircled armies.
+static std::vector<LinePt> chaikinLoop(std::vector<LinePt> pts, int it) {
+  for (int k = 0; k < it && pts.size() > 2; k++) {
+    std::vector<LinePt> o; o.reserve(pts.size() * 2);
+    for (size_t i = 0; i < pts.size(); i++) {
+      const LinePt &a = pts[i], &b = pts[(i + 1) % pts.size()];
+      o.push_back({a.x * 0.75f + b.x * 0.25f, a.y * 0.75f + b.y * 0.25f, 1});
+      o.push_back({a.x * 0.25f + b.x * 0.75f, a.y * 0.25f + b.y * 0.75f, 1});
     }
-    if (line.size() < 3) continue;
-    std::vector<LinePt> pts; for (int v : line) pts.push_back({(float)((v % W1) * sc), (float)((v / W1) * sc), 1});
-    pts = chaikin(rdp(pts, sc * 0.75), 4);
-    frontM.add(pts);
+    pts.swap(o);
+  }
+  return pts;
+}
+void buildFronts() {
+  frontM.clear();
+  buildBorderMeshes();
+  if (FLAB.empty() || !G) { frontM.upload(); return; }
+  auto fv = [](int c, int l) { const int8_t* L = &FLAB[c * 3]; return L[0] == l ? FVAL[c * 3] : L[1] == l ? FVAL[c * 3 + 1] : L[2] == l ? FVAL[c * 3 + 2] : 0.f; };
+  auto war = [](int a, int b) { return a >= 0 && b >= 0 && a != b && WARM[a * NA + b]; };
+  // any war at all?
+  bool anyWar = false; for (int a = 0; a < NA && !anyWar; a++) for (int b = 0; b < NA; b++) if (a != b && WARM[a * NA + b]) { anyWar = true; break; }
+  if (!anyWar) { frontM.upload(); return; }
+  struct P { float x, y; };
+  std::vector<std::pair<P, P>> segs;
+  for (int y = 0; y + 1 < GH; y++) for (int x = 0; x + 1 < GW; x++) {
+    int cs[4] = {y * GW + x, y * GW + x + 1, (y + 1) * GW + x + 1, (y + 1) * GW + x};   // clockwise
+    int l[4] = {FLAB[cs[0] * 3], FLAB[cs[1] * 3], FLAB[cs[2] * 3], FLAB[cs[3] * 3]};
+    if (l[0] == l[1] && l[1] == l[2] && l[2] == l[3]) continue;
+    bool w = false; for (int i = 0; i < 4 && !w; i++) for (int j = i + 1; j < 4; j++) if (war(l[i], l[j])) { w = true; break; }
+    if (!w) continue;
+    static const int OX[4] = {0, 1, 1, 0}, OY[4] = {0, 0, 1, 1};
+    P cr[4]; int ca[4], cb[4], n = 0;
+    for (int e = 0; e < 4; e++) {
+      int i = e, j = (e + 1) % 4, a = l[i], b = l[j];
+      if (a == b) continue;
+      float t = 0.5f;
+      if (a >= 0 && b >= 0) { float da = fv(cs[i], a) - fv(cs[i], b), db = fv(cs[j], a) - fv(cs[j], b); if (da - db != 0) t = clampv(da / (da - db), 0.05f, 0.95f); }
+      float x0 = (x + OX[i] + 0.5f) * CELL, y0 = (y + OY[i] + 0.5f) * CELL, x1 = (x + OX[j] + 0.5f) * CELL, y1 = (y + OY[j] + 0.5f) * CELL;
+      cr[n] = {x0 + (x1 - x0) * t, y0 + (y1 - y0) * t}; ca[n] = a; cb[n] = b; n++;
+    }
+    if (n == 2) { if (war(ca[0], cb[0])) segs.push_back({cr[0], cr[1]}); }
+    else if (n > 2) {
+      P m{0, 0}; for (int k = 0; k < n; k++) { m.x += cr[k].x / n; m.y += cr[k].y / n; }
+      for (int k = 0; k < n; k++) if (war(ca[k], cb[k])) segs.push_back({cr[k], m});
+    }
+  }
+  // chain the pieces into lines and loops
+  auto key = [](P p) { return ((long long)std::lround(p.x * 16) << 32) ^ (long long)(uint32_t)std::lround(p.y * 16); };
+  std::unordered_map<long long, std::vector<int>> at;
+  for (int i = 0; i < (int)segs.size(); i++) { at[key(segs[i].first)].push_back(i); at[key(segs[i].second)].push_back(i); }
+  std::vector<uint8_t> used(segs.size(), 0);
+  auto walk = [&](int s0, bool fromFirst, std::vector<LinePt>& out) {
+    P cur = fromFirst ? segs[s0].first : segs[s0].second;
+    out.push_back({cur.x, cur.y, 1});
+    int s = s0;
+    for (;;) {
+      used[s] = 1;
+      P nx = key(segs[s].first) == key(cur) ? segs[s].second : segs[s].first;
+      out.push_back({nx.x, nx.y, 1}); cur = nx;
+      auto& v = at[key(cur)]; int nxt = -1;
+      if (v.size() == 2) for (int q : v) if (!used[q]) { nxt = q; break; }
+      if (nxt < 0) break;
+      s = nxt;
+    }
+  };
+  // open lines start at ends and junctions; what is left are closed loops
+  for (auto& kv : at) {
+    if (kv.second.size() == 2) continue;
+    for (int s : kv.second) {
+      if (used[s]) continue;
+      std::vector<LinePt> pts;
+      walk(s, key(segs[s].first) == kv.first, pts);
+      if (pts.size() >= 2) frontM.add(chaikin(pts, 2));
+    }
+  }
+  for (int i = 0; i < (int)segs.size(); i++) {
+    if (used[i]) continue;
+    std::vector<LinePt> pts; walk(i, true, pts);
+    bool closed = pts.size() > 3 && std::abs(pts.front().x - pts.back().x) + std::abs(pts.front().y - pts.back().y) < 0.01f;
+    if (closed) { pts.pop_back(); frontM.add(chaikinLoop(pts, 2), true); }
+    else if (pts.size() >= 2) frontM.add(chaikin(pts, 2));
   }
   frontM.upload();
 }

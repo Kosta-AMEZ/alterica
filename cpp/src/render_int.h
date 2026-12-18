@@ -5,7 +5,9 @@
 
 namespace R {
 extern std::vector<uint8_t> TER_RGB, SH8, INK8, MAPPX;
-extern Texture2D mapTex, ovlTex;
+extern Texture2D mapTex;
+extern std::vector<int8_t> FLAB;   // control field: 3 labels per cell, best first
+extern std::vector<float> FVAL;
 extern bool mapAllDirty, labelsDirty, bordersDirty, frontsDirty;
 extern double lastFront;
 extern float uiZoomScale;   // physical pixels per CSS pixel: zoom thresholds use VIEW.z / this
@@ -34,7 +36,7 @@ void drawLines(LineMesh& m, Color col, double width, double minPx, const float* 
 std::vector<LinePt> chaikin(std::vector<LinePt> pts, int it);
 std::vector<LinePt> rdp(const std::vector<LinePt>& pts, double eps);
 
-extern LineMesh coastM, wildM, provM, stateM, ctryM, frontM, riverM, hiM;
+extern LineMesh coastM, wildM, provM, stateM, ctryM, ctryOccM, frontM, riverM, hiM;
 extern std::vector<std::vector<std::vector<LinePt>>> POUTS;   // smoothed outline pieces per province
 void initVectors();
 void buildBorderMeshes();
