@@ -1,0 +1,4 @@
+# Map size and the part of the map the camera starts on
+width = 3782
+height = 3162
+focus = { 1120 140 2800 1600 }

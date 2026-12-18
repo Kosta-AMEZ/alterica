@@ -1,0 +1,10 @@
+# How the AI plays a nation.
+# aggression: appetite for war · war_ratio: how much stronger it must be to declare war
+# alliances: wish for allies · peace: willingness to accept peace · army: share of income spent on armies
+# offensive: strength ratio it needs before it attacks in a war
+personality = { key = Aggressive   aggression = 0.9  war_ratio = 1.15 alliances = 0.3 peace = -5 army = 0.85 offensive = 0.8 desc = "Seeks war whenever it has the upper hand." }
+personality = { key = Expansionist aggression = 0.7  war_ratio = 1.3  alliances = 0.5 peace = 0  army = 0.75 offensive = 0.9 desc = "Steadily grows its borders through conquest." }
+personality = { key = Opportunist  aggression = 0.5  war_ratio = 1.6  alliances = 0.5 peace = 5  army = 0.65 offensive = 1.0 desc = "Strikes at weakened neighbours." }
+personality = { key = Diplomatic   aggression = 0.2  war_ratio = 2.2  alliances = 0.9 peace = 10 army = 0.55 offensive = 1.2 desc = "Prefers alliances and treaties to war." }
+personality = { key = Defensive    aggression = 0.1  war_ratio = 2.8  alliances = 0.7 peace = 10 army = 0.6  offensive = 1.4 desc = "Builds strong defences and avoids wars." }
+personality = { key = Isolationist aggression = 0.05 war_ratio = 3.5  alliances = 0.1 peace = 5  army = 0.6  offensive = 1.5 desc = "Keeps to itself and trusts no one." }

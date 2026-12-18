@@ -1,0 +1,6 @@
+# Kinds of people. strata decides which tax they pay (poor or middle)
+pop_type = { key = farmer    name = "Farmers"   strata = poor   color = { 150 182 80 } }
+pop_type = { key = labourer  name = "Labourers" strata = poor   color = { 160 120 78 } }
+pop_type = { key = craftsman name = "Craftsmen" strata = middle color = { 90 140 205 } }
+pop_type = { key = soldier   name = "Soldiers"  strata = poor   color = { 176 60 50 } }
+pop_type = { key = clergy    name = "Clergy"    strata = middle color = { 226 212 150 } }

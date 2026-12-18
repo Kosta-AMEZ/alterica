@@ -1,0 +1,8 @@
+# The gramophone's records. Each track is an .mp3 in data/music named after its file key.
+# Add your own: drop an .mp3 into data/music and list it here.
+track = { file = "sicilienne"              title = "Sicilienne, Op. 78"                      composer = "Gabriel Fauré" note = "arranged for piano" }
+track = { file = "apres-un-reve"           title = "Après un rêve, Op. 7 No. 1"              composer = "Gabriel Fauré" note = "arranged for piano" }
+track = { file = "romance-sans-paroles-3"  title = "Romance sans paroles No. 3, Op. 17"      composer = "Gabriel Fauré" }
+track = { file = "le-pas-espagnol"         title = "Dolly Suite No. 6, “Le Pas espagnol”"  composer = "Gabriel Fauré" }
+track = { file = "flight-of-the-bumblebee" title = "Flight of the Bumblebee"                 composer = "Nikolai Rimsky-Korsakov" }
+credit = "Recordings by Gregor Quendel · www.classicals.de · CC BY-NC 4.0"

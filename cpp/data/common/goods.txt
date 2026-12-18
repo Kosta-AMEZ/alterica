@@ -1,0 +1,22 @@
+# Goods traded on the world market. base: the normal price · raw: produced by the land
+good = { key = grain   name = "Grain"   base = 2.0  raw = yes color = { 214 190 90 } }
+good = { key = cattle  name = "Cattle"  base = 3.0  raw = yes color = { 176 112 72 } }
+good = { key = wood    name = "Wood"    base = 2.0  raw = yes color = { 86 128 60 } }
+good = { key = cotton  name = "Cotton"  base = 3.0  raw = yes color = { 236 234 222 } }
+good = { key = iron    name = "Iron"    base = 3.5  raw = yes color = { 132 136 156 } }
+good = { key = coal    name = "Coal"    base = 2.5  raw = yes color = { 58 58 64 } }
+good = { key = lumber  name = "Lumber"  base = 4.0  color = { 168 128 76 } }
+good = { key = clothes name = "Clothes" base = 7.0  color = { 124 92 184 } }
+good = { key = steel   name = "Steel"   base = 8.0  color = { 92 112 142 } }
+good = { key = arms    name = "Arms"    base = 12.0 color = { 152 42 42 } }
+
+# What 10,000 people want each month, by tier
+needs = {
+	life = { grain = 0.6 cattle = 0.15 }
+	everyday = { clothes = 0.1 lumber = 0.1 }
+	luxury = { clothes = 0.1 cattle = 0.1 lumber = 0.05 }
+}
+# Raw goods worked by farmers (the rest are worked by labourers)
+farm_goods = { grain cattle cotton }
+# What every army buys each month
+army_supplies = { arms = 0.15 clothes = 0.05 }
