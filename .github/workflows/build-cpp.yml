@@ -29,6 +29,11 @@ jobs:
           name: Alterica-cpp-windows
           path: out/
           if-no-files-found: error
+      # symbols for reading crash reports; not part of the game download
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Alterica-cpp-symbols
+          path: build/Release/Alterica.pdb
 
   simtest:
     runs-on: ubuntu-latest
