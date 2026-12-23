@@ -155,7 +155,9 @@ bool atWar(int a, int b) {
   return a != b && WARSET.count(pkey(a, b));
 }
 bool sameSide(int a, int b) { return a == b || isAlly(a, b) || SIDESET.count(pkey(a, b)); }
-bool friendly(int a, int b) { return sameSide(a, b) && !atWar(a, b); }
+// Armies may enter only their own land, the land of nations fighting beside them in a current war,
+// and enemy land. An alliance alone (at peace) or a neutral nation gives no right of passage.
+bool friendly(int a, int b) { return a == b || (SIDESET.count(pkey(a, b)) && !atWar(a, b)); }
 std::vector<int> alliesOf(int k) { std::vector<int> r; for (int x = 0; x < NCT; x++) if (x != k && G->c[x].alive && isAlly(k, x)) r.push_back(x); return r; }
 std::vector<int> enemiesOf(int k) { std::vector<int> r; for (int x = 0; x < NCT; x++) if (G->c[x].alive && atWar(k, x)) r.push_back(x); return r; }
 static bool has(const std::vector<int>& v, int x) { return std::find(v.begin(), v.end(), x) != v.end(); }

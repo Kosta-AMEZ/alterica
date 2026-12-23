@@ -1,0 +1,299 @@
+# The Encyclopaedia of Alterica: the history and lore of each realm, shown under the Nations ledger.
+# One "lore" block per nation (country = its key in countries.txt).
+#   title    the realm's full name           motto   shown under the title
+#   fact     a row of the side box: { name = "..." value = "..." }
+#   section  a heading and its paragraphs:   { title = "..." text = "..." text = "..." }
+# Write text on one line per paragraph and use ' instead of double quotes.
+
+lore = {
+	country = OTO
+	title = "The Sublime State of Otorum"
+	motto = "One Throne Beneath the Sun"
+	fact = { name = "Government" value = "Absolute monarchy under a Padishah" }
+	fact = { name = "Seat" value = "The Gilded Palace, Cankadar" }
+	fact = { name = "Faith" value = "The Old Covenant of the Crescent" }
+	fact = { name = "Peoples" value = "Otorumi, Ghalgian, Tarnovian and many lesser nations" }
+	fact = { name = "Founded" value = "c. 1320, by the conquest of Cankadar" }
+	section = {
+		title = "Overview"
+		text = "Otorum is the oldest and greatest power of the south: a vast, many-peopled empire ruled from the harbour city of Cankadar. For five centuries its Padishahs have claimed dominion over every land between the southern sea and the mountains of Tarnovia, and though its borders have shrunk from their height, it remains the largest and most populous realm in Alterica."
+		text = "Where the old empire relied on horse archers, tribute and the loyalty of provincial pashas, the Otorum of 1880 is something stranger: an ancient court sitting atop railway yards, arsenals and steam-driven cotton mills. Its reformers like to say that Otorum did not fall behind the age; it merely took its time to arrive."
+	}
+	section = {
+		title = "Rise of the Empire"
+		text = "The Otorumi were once a confederation of horse clans on the dry southern plateau. In the early fourteenth century the clan chief Bayram Khan united them and took Cankadar, then a decaying merchant republic, making it his capital. His successors pushed west into the green valleys of the Ghalgians and north to the foothills of Tarnovia, absorbing each conquered people into the millet system: every faith and nation governed its own affairs, so long as the taxes and the levies flowed to Cankadar."
+		text = "At its height under Padishah Ertan the Lawgiver in the sixteenth century, Otorum held the whole south of the continent, collected tribute from Tarnovian princes and twice laid siege to Drinholm. The memory of those sieges still shapes the politics of the north."
+	}
+	section = {
+		title = "The Long Stagnation"
+		text = "Two centuries of court intrigue, rebellious pashas and wars on too many fronts slowly hollowed the empire out. Drinia drove the Otorumi from the northern valleys; the Treaty of Vesing in 1791 created the buffer states of Torrea and Pironia between the two powers, and the empire lost its last foothold on the northern plains."
+	}
+	section = {
+		title = "The Reordering and Industry"
+		text = "The humiliations of the early nineteenth century produced the Reordering, a generation of reforms that rebuilt the army on northern models, founded state arsenals and laid the first railways from Cankadar to the interior. Otorum today has more factories than any of its rivals, though most are owned by the state or by a handful of court-connected families, and the countryside remains poor."
+	}
+	section = {
+		title = "The Otorumi-Tarnovian War"
+		text = "In 1861 the Tarnovian-speaking provinces around Kadarevo rose against Otorumi rule. Tarnovia declared war in their support, and Drinia, fearing either a Tarnovian or an Otorumi victory, stepped in to mediate. The Congress of Drinholm in 1864 stripped Otorum of two regions: Kavaria in the north and Ghalgia in the west. Cankadar has never accepted the settlement as final, and the restoration of the lost provinces is the open ambition of the empire's generals."
+	}
+	section = {
+		title = "Culture"
+		text = "Cankadar is a city of domes, bazaars and bathhouses, its skyline now broken by the chimneys of the state arsenal. Otorumi high culture prizes calligraphy, poetry and an elaborate court etiquette, while the empire's many peoples keep their own churches, languages and laws. Officially every subject is a loyal child of the Padishah; in practice the Ghalgians and Tarnovians of the empire have long been taxed harder and trusted less."
+	}
+}
+
+lore = {
+	country = DRI
+	title = "The Drinian Empire"
+	motto = "Many Crowns, One Throne"
+	fact = { name = "Government" value = "Constitutional empire, under the House of Vukovar" }
+	fact = { name = "Seat" value = "The Hofburg of Drinholm" }
+	fact = { name = "Faith" value = "Drinian Catholic" }
+	fact = { name = "Peoples" value = "Drinian, with Tarnovian and Torrean minorities" }
+	fact = { name = "Founded" value = "1526, by the union of the three crowns" }
+	section = {
+		title = "Overview"
+		text = "Drinia is the great balancing power of Alterica: an old, sprawling empire of river valleys and walled cities, ruled from Drinholm by the House of Vukovar. Its strength has never been its army, which is large and slow, but its diplomats, who have kept the continent's quarrels in check for more than a century."
+		text = "Its court is formal and baroque in taste, but its people are south Slavic in speech and custom: villages gather in the kolo dance at harvest, families keep the feast of their patron saint, and the epic songs of the gusle players remember every war the empire has fought."
+	}
+	section = {
+		title = "The Three Crowns"
+		text = "The empire was born in 1526, when the crowns of Drinia, Kastira and Ulmova passed to a single Vukovar heir after the old kings fell fighting the Otorumi. Facing the siege of Drinholm, the nobles of the three lands accepted one sovereign rather than be conquered one by one. Each crown kept its diet and its laws, and the emperor still swears three separate oaths at his coronation."
+	}
+	section = {
+		title = "The Shield of the North"
+		text = "For two centuries Drinia was the wall against Otorum. It survived two great sieges of its capital and, in the eighteenth century, finally drove the Otorumi back across the southern hills. Rather than annex the contested lands outright, Drinian statesmen created the buffer states of Torrea and Pironia in 1791, a decision that set the pattern for all of Drinia's later policy."
+	}
+	section = {
+		title = "The Arbiter of Alterica"
+		text = "Drinia's guiding principle is balance. When Tarnovia and Otorum went to war in 1861, it was Drinian mediation that ended the conflict, and the Congress of Drinholm drew the borders of Kavaria and Ghalgia so that neither belligerent came out much stronger. Critics in Sarin and Cankadar call this meddling; in Drinholm it is called peace."
+		text = "Drinian influence today reaches into every small court of the south. Its advisors sit beside the ministers of Kavaria, its loans keep Ghalgia's treasury afloat, and its guarantees are the only thing standing between Torrea and Pironia and their larger neighbours."
+	}
+	section = {
+		title = "The Empire Today"
+		text = "Beneath the gilded surface, the empire is strained. Its peoples grow restless with the slow pace of reform, its industry lags behind Otorum's, and every crisis in the south threatens to drag it into a war it cannot afford. Yet so long as the balance holds, Drinholm remains the city where the fate of Alterica is decided."
+	}
+}
+
+lore = {
+	country = TAN
+	title = "The Kingdom of Tarnovia"
+	motto = "Iron and Faith"
+	fact = { name = "Government" value = "Military monarchy, under the House of Asen" }
+	fact = { name = "Seat" value = "Sarin Castle" }
+	fact = { name = "Faith" value = "Tarnovian Orthodox" }
+	fact = { name = "Peoples" value = "Tarnovian" }
+	fact = { name = "Founded" value = "1701, as a kingdom" }
+	section = {
+		title = "Overview"
+		text = "Tarnovia is a kingdom built around its army, or at least around the idea of one. From the citadel of Sarin its kings rule a broad country of forests, marshes and grain fields, governed by officers, landed nobles and a bureaucracy that produces a great many regulations and comparatively few results."
+		text = "Tarnovians are a proud, devout and stubborn people. Their villages of whitewashed houses and onion-domed churches stretch from the Dubin marshes to the eastern forests; their songs are long, sad and sung in harmony; and their bread, it is said, is the best in Alterica."
+	}
+	section = {
+		title = "The Warrior Kings"
+		text = "The Tarnovian princes spent the Middle Ages paying tribute to Otorum. In 1701 Prince Ivan Asen threw off the yoke, crowned himself king and built the first standing army of the north. His successors drilled, taxed and conscripted their people relentlessly, and for a time Tarnovia was feared as the coming power of the continent."
+		text = "That reputation has never quite been matched by results. Tarnovian armies are large and brave but badly supplied; its generals are chosen for their lineage; and its ministries are known for losing their own orders. Foreign diplomats joke that Tarnovia has all the discipline of a great power and none of the organisation."
+	}
+	section = {
+		title = "The Otorumi-Tarnovian War"
+		text = "In 1861 the Tarnovian-speaking peoples of Otorum's northern provinces rose in revolt. Sarin declared war in their support, expecting to win back the whole of the old Tarnovian lands. The campaign went well at first, then stalled in the hills, and Drinia stepped in to broker the peace. The Congress of Drinholm created Kavaria as a separate state rather than hand it to Tarnovia, and most Tarnovians still regard that as a theft."
+	}
+	section = {
+		title = "The Kavarian Question"
+		text = "Reunion with Kavaria is the great unfinished business of Tarnovian politics. Sarin keeps close ties with Kadarevo, funds Tarnovian newspapers there and watches with alarm as Drinian advisors encourage the Kavarians to think of themselves as a separate nation. Every Tarnovian king since 1864 has promised his people that the brothers south of the border will one day come home."
+	}
+}
+
+lore = {
+	country = TAG
+	title = "The Principality of Targovia"
+	motto = "The Forest Remembers"
+	fact = { name = "Government" value = "Hereditary principality" }
+	fact = { name = "Seat" value = "The wooden palace of Targov" }
+	fact = { name = "Faith" value = "Tarnovian Orthodox, with old folk rites" }
+	fact = { name = "Peoples" value = "Targovian" }
+	fact = { name = "Founded" value = "c. 1480" }
+	section = {
+		title = "Overview"
+		text = "Targovia is a vast, cold and thinly peopled principality stretching east from Targov across endless forests, bogs and windswept uplands. Its people speak a tongue close to Tarnovian and share its church, but where Tarnovia has drilled and reformed itself into a modern kingdom, Targovia has barely changed in three hundred years."
+		text = "Most Targovians are peasants bound to the estates of a few great boyar families. Roads are mud for half the year and frozen for the rest; news from Sarin arrives weeks late, and news from Drinholm hardly at all."
+	}
+	section = {
+		title = "History"
+		text = "The principality grew out of a line of frontier lords who held the eastern forests against the steppe raiders in the fifteenth century. While Tarnovia fought Otorum and grew strong, Targovia sat behind its forests and was left alone, which suited its princes perfectly well."
+		text = "Its isolation has been both its shield and its curse. No great power has ever thought Targovia worth the cost of conquering, and so it has never been conquered; but it has also never built a railway, a university or a factory worth the name."
+	}
+	section = {
+		title = "Targovia and Tarnovia"
+		text = "Tarnovians tend to see Targovia as a country cousin: kin by blood and faith, but backward and a little embarrassing. Targovians, for their part, regard Tarnovia as arrogant and grasping, and the border between them is one of the oldest quarrels in the north. There are those in Sarin who would gladly bring Targovia under the Tarnovian crown, and those in Targov who would sooner burn the forests than let them."
+	}
+	section = {
+		title = "Culture"
+		text = "Targovian life follows the seasons and the saints. Villages gather around the wooden church and the bathhouse, the old pagan feasts of midsummer and the first snow are still kept under Christian names, and the forests are full of stories of spirits that no priest has ever quite managed to banish."
+	}
+}
+
+lore = {
+	country = BOR
+	title = "The Grand Duchy of Boria"
+	motto = "Faithful Unto the Walls"
+	fact = { name = "Government" value = "Grand duchy with an elected Council of Burghers" }
+	fact = { name = "Seat" value = "The Rathaus of Borheim" }
+	fact = { name = "Faith" value = "Borian Lutheran" }
+	fact = { name = "Peoples" value = "Borian" }
+	fact = { name = "Founded" value = "c. 1150, by the settler towns" }
+	section = {
+		title = "Overview"
+		text = "Boria is a land of fortified churches and walled market towns on the northern coast, settled in the twelfth century by colonists invited from across the sea to guard the frontier and work its mines. Eight centuries later the Borians still speak their own Germanic tongue, keep their own laws and look on their Slavic neighbours with polite reserve."
+		text = "Each Borian village is built around its church fortress: a church ringed by thick walls and storerooms where the whole community could shelter, with a year of bacon hanging in the towers. The habit of preparing for siege runs deep in the national character."
+	}
+	section = {
+		title = "The Seven Seats"
+		text = "Borian liberty rests on the Golden Charter of 1224, granted by the kings who first invited the settlers. It gave the seven Borian towns the right to elect their own judges, levy their own taxes and owe service only to the crown, never to a local lord. Borheim, the largest of the seven, became the seat of the grand dukes, but the Council of Burghers still meets in its Rathaus and votes on every tax."
+	}
+	section = {
+		title = "Boria Today"
+		text = "Prosperous, literate and well-armed, Boria punches above its size. Its guild workshops are turning into factories, its mines supply half of the north with iron and its merchants trade along the whole coast. The duchy's leaders are cautious and ambitious in equal measure: they would like more land, and they are certain they would govern it better than whoever holds it now."
+	}
+}
+
+lore = {
+	country = OSE
+	title = "The Kingdom of Oseria"
+	motto = "The Sea and the Song"
+	fact = { name = "Government" value = "Elective high kingship, chosen from the noble clans" }
+	fact = { name = "Seat" value = "The hill fort of Oserin" }
+	fact = { name = "Faith" value = "The Oserian Church" }
+	fact = { name = "Peoples" value = "Oserian" }
+	fact = { name = "Founded" value = "In legend, 432" }
+	section = {
+		title = "Overview"
+		text = "Oseria lies in the misty north-west of the continent: a country of green hills, standing stones and grey harbours, ruled from the ancient hill fort of Oserin. Its people are the last of the old peoples who lived in Alterica before the Slavic and Germanic migrations, and they have held on to their language, their clans and their stories with remarkable stubbornness."
+	}
+	section = {
+		title = "The High Kings"
+		text = "Oserian legend tells that the first high king, Conaire of the Nine Hostages, united the clans at the stone of Oserin in the year 432. Ever since, the high king has been chosen from among the noble clans by an assembly of chiefs, bards and judges, and no son has ever simply inherited his father's crown. The system has produced as many civil wars as wise kings, but Oserians defend it fiercely."
+	}
+	section = {
+		title = "Bards, Saints and Sailors"
+		text = "Oserian culture prizes poetry, law and hospitality. Bards still hold an honoured place at the king's table, the old Brehon law codes are taught alongside modern statutes, and the monasteries of the Oserian Church, with their round towers and illuminated gospels, kept learning alive through the darkest centuries."
+		text = "Oserians are also a seafaring people. Their curraghs and later their merchant ships have traded along the northern coast for a thousand years, and Oserian emigrants can be found in every port of Alterica."
+	}
+	section = {
+		title = "Oseria Today"
+		text = "Isolated by choice and by geography, Oseria has kept out of the great wars of the south. Its kings prefer to watch the continent's quarrels from behind their hills, and its people would rather be left alone than conquer anyone. Whether the age of railways and rifles will let them stay alone is another question."
+	}
+}
+
+lore = {
+	country = KAV
+	title = "The Principality of Kavaria"
+	motto = "Free Beneath Our Own Sky"
+	fact = { name = "Government" value = "Constitutional principality under a regency council" }
+	fact = { name = "Seat" value = "Kadarevo" }
+	fact = { name = "Faith" value = "Tarnovian Orthodox" }
+	fact = { name = "Peoples" value = "Kavarian, with Tarnovian and Drinian minorities" }
+	fact = { name = "Founded" value = "1864, at the Congress of Drinholm" }
+	section = {
+		title = "Overview"
+		text = "Kavaria is a young principality of fertile valleys and orchard towns, carved out of Otorum's northern provinces at the Congress of Drinholm in 1864. It is small, poor and surrounded by larger neighbours, yet it has become one of the most closely watched places in Alterica, because whoever wins the loyalty of the Kavarians will tip the balance of the south."
+	}
+	section = {
+		title = "The Kavarian Revolt"
+		text = "For centuries the valleys around Kadarevo were an Otorumi province, peopled by Tarnovian-speaking peasants who paid heavy taxes to the pashas. In the spring of 1861 a quarrel over the grain levy turned into a rising, and within weeks the whole region was in revolt. Tarnovia, which had long sent priests, teachers and quiet money across the border, declared war on Otorum in the rebels' support."
+		text = "The war raged for three years. Tarnovian armies reached the southern hills before they bogged down, and Otorum, beaten in the field but far from broken, began to gather new forces. It was then that Drinia offered to mediate a peace that both sides were exhausted enough to accept."
+	}
+	section = {
+		title = "The Congress of Drinholm"
+		text = "The settlement of 1864 was presented to the Kavarians as a gift: freedom from Otorum and a crown of their own. In truth it was a compromise between the great powers. Handing Kavaria to Tarnovia would have made Sarin too strong, while returning it to Otorum was unthinkable after the revolt. So Drinia's diplomats drew a new border, found a minor prince to sit on a new throne, and named the country after the old Kavarian lands of the valley."
+	}
+	section = {
+		title = "A Nation in the Making"
+		text = "Under the patient guidance of Drinian advisors, Kavaria has slowly drifted away from Tarnovia. Its schools teach a Kavarian grammar, its writers have rediscovered the medieval chronicles of the valley, and a growing circle of intellectuals in Kadarevo argues that the Kavarians are a nation in their own right, cousins of the Tarnovians but not the same people."
+		text = "The pro-Tarnovian party rejects all of this as Drinian invention. To them the Kavarians are Tarnovians, the border is an accident of diplomacy, and reunion with Sarin is only a matter of time. For now the principality keeps warm relations with both its patrons, and its politics swing between the two camps with every election."
+	}
+}
+
+lore = {
+	country = GHA
+	title = "The Principality of Ghalgia"
+	motto = "We Remain"
+	fact = { name = "Government" value = "Principality under Drinian protection" }
+	fact = { name = "Seat" value = "Ghal" }
+	fact = { name = "Faith" value = "The Old Covenant of the Crescent, as in Otorum" }
+	fact = { name = "Peoples" value = "Ghalgian (71%), Torrean and Otorumi minorities" }
+	fact = { name = "Founded" value = "1864, at the Congress of Drinholm" }
+	section = {
+		title = "Overview"
+		text = "Ghalgia is in many ways an artificial state: a small principality around the town of Ghal, created at the Congress of Drinholm in 1864 to give a homeland to a people who had none. It is a refuge, a symbol and, its critics say, a puppet, held together by Drinian money and the memory of everything the Ghalgians have lost."
+	}
+	section = {
+		title = "The Ghalgian People"
+		text = "The Ghalgians are the native people of western Otorum. Long before the Otorumi horse clans came down from the plateau, Ghalgian kings ruled the green valleys of Karorum and Gumul, and the ruins of their old cathedrals and hill monasteries still stand there today. Those valleys, the true heartland of the Ghalgian nation, lie south of the present border, inside Otorum."
+		text = "For five centuries of Otorumi rule the Ghalgians were taxed, conscripted and gradually stripped of their language and their old church. Schools taught only Otorumi, churches were closed or turned into houses of the Covenant, and whole districts were resettled. Ghalgian nationalists call it a slow genocide. Not every Ghalgian agrees: a sizeable pro-Otorum party, especially among the landowners and officials of the south, sees their history as one of joining the empire and rising within it, and many Ghalgians have served the Padishah with distinction."
+	}
+	section = {
+		title = "The Conversion"
+		text = "The Ghalgians were once a people of the Apostolic Church, with their own liturgy, their own alphabet and a patriarch at Karorum. Under Otorumi rule, converts to the Covenant of the Crescent paid lower taxes, could own land freely and could rise in the Padishah's service, while those who kept the old faith were taxed double and barred from office. Over three centuries, village by village, the Ghalgians converted. By 1800 the old church survived only in a handful of mountain monasteries, and today nearly every Ghalgian worships as the Otorumi do."
+		text = "The conversion sits at the heart of the Ghalgian question. To the pro-Otorum party it proves that the Ghalgians long ago became part of the empire, sharing its faith and its fortunes. To the nationalists it is the deepest wound of all: a people made to forget even its prayers. Many of them keep the old saints' days in secret, and the ruined cathedrals of Karorum and Gumul have become places of pilgrimage for Ghalgians who no longer share the faith that built them."
+		text = "The shared faith also makes Ghalgia an awkward client for Catholic Drinia. Drinian officials find themselves protecting a people who pray in the same way as the empire they are meant to resist, and Otorumi preachers cross the border freely, reminding the faithful of Ghal that their true brothers live in Cankadar."
+	}
+	section = {
+		title = "A State of Refugees"
+		text = "Ghalgia was cut out of Otorum's western marches during the Otorumi-Tarnovian war. Drinia insisted on its creation at the peace congress, ostensibly to protect the Ghalgians but mainly to plant a hostile state on Otorum's western flank. Ever since, Ghalgians fleeing persecution in Karorum and Gumul have crossed the border, and today most of the principality's people are refugees or their children."
+		text = "Only about seven in ten of Ghalgia's people are Ghalgian. The rest are Torreans, Otorumi and others who happened to live inside the new borders, and relations between them are often uneasy."
+	}
+	section = {
+		title = "Ghalgia Today"
+		text = "The principality survives on Drinian subsidies and Drinian guarantees, and its government rarely acts without first consulting Drinholm. Its politics are dominated by the dream of the lost south: every Ghalgian schoolchild learns the names of the old cathedral towns beyond the border, and many expect one day to see them free. In Cankadar, Ghalgia is seen for exactly what Drinia built it to be: a knife pointed at the empire's side."
+	}
+}
+
+lore = {
+	country = TOR
+	title = "The Republic of Torrea"
+	motto = "By Leave of Neither"
+	fact = { name = "Government" value = "Merchant republic under an elected Doge" }
+	fact = { name = "Seat" value = "The Doge's Palace, Torreon" }
+	fact = { name = "Faith" value = "Drinian Catholic" }
+	fact = { name = "Peoples" value = "Torrean" }
+	fact = { name = "Founded" value = "1791, at the Treaty of Vesing" }
+	section = {
+		title = "Overview"
+		text = "Torrea is a small merchant republic in the far west, ruled from the river port of Torreon by an elected Doge and a council of wealthy families. It owes its existence to a single fact: neither Drinia nor Otorum can allow the other to have it."
+	}
+	section = {
+		title = "A Buffer by Treaty"
+		text = "The western valleys changed hands a dozen times during the long wars between Drinia and Otorum. At the Treaty of Vesing in 1791, the exhausted powers agreed to make the region independent and to guarantee its neutrality, so that neither empire could use it as a road to the other. Torrea and its eastern twin Pironia were born on the same day, from the same document."
+		text = "Torreans like to say their republic is the only country in Alterica founded by its enemies. The joke has an edge: if either great power were ever to annex Torrea, the other would almost certainly go to war, and Torrea would be the battlefield."
+	}
+	section = {
+		title = "Torrea Today"
+		text = "The republic has made the most of its precarious position. Its bankers lend to both empires, its river barges carry goods between them, and its diplomats are among the most skilful in Alterica. Behind the prosperity, however, lies a constant anxiety. Every Doge knows that Torrea's independence lasts exactly as long as the balance between Drinholm and Cankadar, and the creation of Ghalgia on its southern border has made the neighbourhood more crowded and more dangerous."
+	}
+}
+
+lore = {
+	country = PIR
+	title = "The Grand Principality of Pironia"
+	motto = "Peace Is Our Fortress"
+	fact = { name = "Government" value = "Constitutional principality" }
+	fact = { name = "Seat" value = "Bashinvar" }
+	fact = { name = "Faith" value = "Drinian Catholic, with an Otorumi minority" }
+	fact = { name = "Peoples" value = "Pironian" }
+	fact = { name = "Founded" value = "1791, at the Treaty of Vesing" }
+	section = {
+		title = "Overview"
+		text = "Pironia lies in the very centre of the old frontier between Drinia and Otorum, in the hill country around Bashinvar. It is the direct road between the two great capitals, and so, by the logic of the Treaty of Vesing, it belongs to neither of them."
+	}
+	section = {
+		title = "The Road Between Empires"
+		text = "Every war between Drinia and Otorum marched through the Pironian hills, and the region was burned, resettled and burned again for three hundred years. When the powers agreed in 1791 to create neutral buffer states, Pironia was the first and most important. A minor Drinian noble family was given the throne on condition that it never marry into either imperial house."
+		text = "Like Torrea, Pironia survives only because the annexation of either buffer by Drinia or Otorum would tip the balance of the continent. Its rulers have learned to be friends with everybody: they send ambassadors to every court, sign every treaty of neutrality offered to them and keep a small, well-trained army that is meant to delay an invader just long enough for help to arrive."
+	}
+	section = {
+		title = "Pironia Today"
+		text = "Bashinvar is a city of two faces: Drinian-style churches and Otorumi-style bazaars, coffee houses where officers of both empires drink side by side and spy on one another. The Pironians themselves are a practical, cosmopolitan people, proud of their small country and wary of anyone who promises to protect it."
+		text = "The wars of the 1860s shook Pironian confidence. With Kavaria and Ghalgia created on its flanks and Drinian influence growing across the south, many in Bashinvar fear that the balance which has kept them free for ninety years is beginning to slip."
+	}
+}

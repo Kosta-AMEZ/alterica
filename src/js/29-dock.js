@@ -22,6 +22,11 @@ const TRACKS = [
   { id: 'romance-sans-paroles-3', title: 'Romance sans paroles No. 3, Op. 17', composer: 'Gabriel Fauré' },
   { id: 'le-pas-espagnol', title: 'Dolly Suite No. 6, “Le Pas espagnol”', composer: 'Gabriel Fauré' },
   { id: 'flight-of-the-bumblebee', title: 'Flight of the Bumblebee', composer: 'Nikolai Rimsky-Korsakov' },
+  { id: 'twilight-way', title: 'Twilight Way, Op. 85 No. 1', composer: 'Antonín Dvořák', note: 'Poetic Tone Pictures' },
+  { id: 'toying', title: 'Toying, Op. 85 No. 2', composer: 'Antonín Dvořák', note: 'Poetic Tone Pictures' },
+  { id: 'in-the-old-castle', title: 'In the Old Castle, Op. 85 No. 3', composer: 'Antonín Dvořák', note: 'Poetic Tone Pictures' },
+  { id: 'reverie', title: 'Rêverie, Op. 85 No. 6', composer: 'Antonín Dvořák', note: 'Poetic Tone Pictures' },
+  { id: 'bacchanalia', title: 'Bacchanalia, Op. 85 No. 10', composer: 'Antonín Dvořák', note: 'Poetic Tone Pictures' },
 ];
 const MUS = { on: true, vol: 0.45, enabled: Object.fromEntries(TRACKS.map(t => [t.id, true])), cur: -1, playing: false, open: false, started: false, audio: null, history: [] };
 try { const s = JSON.parse(localStorage.getItem('tencrowns_music') || 'null'); if (s) { MUS.on = s.on !== false; if (s.vol != null) MUS.vol = s.vol; if (s.enabled) Object.assign(MUS.enabled, s.enabled); } } catch (e) { }

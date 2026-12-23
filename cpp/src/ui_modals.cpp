@@ -247,7 +247,7 @@ static void helpModal() {
   };
   P("Time", "Space pauses; keys 1-5 set speed. Popups pause the game. F11 switches full screen.");
   P("Map", "Drag to pan (or WASD / arrow keys), mouse wheel to zoom. Pick a map mode with the icons in the bottom-right corner: Political, Terrain, Diplomatic, States, Population, Culture, Unrest or Resources. Hover over a province to see details for the current map mode. The record beside them opens the music menu, and the newspaper icon sets the newspapers.");
-  P("Armies", "Each dot is an army. Click one to select it, Shift-click to add, Shift-drag a box to select many (Ctrl+A selects all). Right-click to move; right-drag to spread the selected armies along a line.");
+  P("Armies", "Each dot is an army. Click one to select it, Shift-click to add, Shift-drag a box to select many (Ctrl+A selects all). Right-click to move; right-drag to spread the selected armies along a line. Armies may only enter their own land, enemy land in a war, and the land of nations fighting beside them; neutral nations and allies at peace stay closed to them.");
   P("Territory", "In war, armies paint the enemy land they walk over. Land cut off from its owner's cities collapses to the surrounding enemy.");
   P("Combat", "Armies fight when they touch. The pie shows health. Several armies ganging up on one win fast. Forests, hills and mountains help the defender; attacking out of a river is weak; armies near their own cities defend better.");
   P("Supply", "Armies heal slowly inside friendly territory (fastest while standing still). Armies cut off from all your cities slowly starve. Pull hurt armies back and swap in fresh ones.");

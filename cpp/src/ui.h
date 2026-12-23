@@ -23,6 +23,7 @@ struct NwState {
   std::string sort = "n"; bool desc = true;
   std::set<int> types;                            // pop types shown
   std::string nsort = "score"; bool ndesc = true;
+  int loreK = -1;                                 // nation shown in the encyclopaedia under the Nations ledger
 };
 
 struct AppState {
@@ -40,6 +41,7 @@ struct AppState {
   int warTarget = -1;
   int newsMode = NEWS_ALL;
   bool newsPanel = false, musicPanel = false; int newsFilter = 1;   // 0 all, 1 mine
+  bool logCollapsed = false;     // the chronicle in the bottom-left corner folded down to a tab
   int warOpen = -1; bool warOthers = false;
   NwState nw;
   std::deque<Toast> toasts;
@@ -79,6 +81,7 @@ void drawWarPanel();
 void drawDock();
 void drawMapTooltip();
 void musicInit(); void musicUpdate(); void musicShutdown();
+const char* musicSelfTest(int step);   // one gramophone action per step, nullptr when done
 std::string newsHeadline(const News& n);
 bool newsInvolves(const News& n, int k);
 

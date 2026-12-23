@@ -170,7 +170,7 @@ static void topBar() {
     {
       ImVec2 a = ImGui::GetItemRectMin(), b = ImGui::GetItemRectMax();
       float cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, hw = 7 * S, th = std::max(1.5f, 1.8f * S);
-      ImU32 c = ImGui::IsItemHovered() ? rgbU(0xff, 0xf3, 0xd0) : rgbU(0xf0, 0xe2, 0xbf);
+      ImU32 c = ImGui::IsItemHovered() ? rgbU(0x8a, 0x1e, 0x2a) : BUR2;   // same ink as the other top buttons' labels
       for (int i = -1; i <= 1; i++) dl->AddRectFilled({cx - hw, cy + i * 5 * S - th / 2}, {cx + hw, cy + i * 5 * S + th / 2}, c, th / 2);
     }
     if (openMenu) A.modal = MODAL_MENU;
@@ -458,10 +458,54 @@ static void divBar() {
 }
 
 // ---------------- log and toasts ----------------
+// a small chevron pointing up (folded: click to open) or down (open: click to fold)
+static void chevron(ImDrawList* dl, ImVec2 c, float r, bool up, ImU32 col) {
+  float d = up ? -1 : 1;
+  dl->AddLine({c.x - r, c.y - d * r * 0.5f}, {c.x, c.y + d * r * 0.5f}, col, 2 * S);
+  dl->AddLine({c.x, c.y + d * r * 0.5f}, {c.x + r, c.y - d * r * 0.5f}, col, 2 * S);
+}
 static void logBox() {
   if (G->log.empty()) return;
+  if (A.logCollapsed) {
+    // folded: just a tab with the title and the newest line's date
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, {8 * S, 5 * S});
+    beginPanel("##logtab", {10 * S, A.H - 12 * S}, {0, 0}, ImGuiWindowFlags_AlwaysAutoResize, {0, 1});
+    ImGui::PopStyleVar();
+    ImVec2 p = ImGui::GetCursorScreenPos();
+    ImGui::PushFont(fBold, 14.0f);
+    ImVec2 ts = ImGui::CalcTextSize("Chronicle");
+    float bw = ts.x + 30 * S, bh = std::max(ts.y, 18 * S);
+    bool clicked = ImGui::InvisibleButton("##logopen", {bw, bh});
+    bool hv = ImGui::IsItemHovered();
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    ImU32 c = hv ? rgbU(0x8a, 0x1e, 0x2a) : BUR2;
+    chevron(dl, {p.x + 8 * S, p.y + bh / 2}, 5 * S, true, c);
+    dl->AddText({p.x + 22 * S, p.y + (bh - ts.y) / 2}, c, "Chronicle");
+    ImGui::PopFont();
+    if (hv) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+    tip("Show the chronicle of events");
+    if (clicked) { A.logCollapsed = false; saveSettings(); }
+    endPanel();
+    return;
+  }
   float w = 340 * S, h = 190 * S;
   beginPanel("##log", {10 * S, A.H - 12 * S}, {w, h}, 0, {0, 1});
+  {
+    // header: title on the left, fold button on the right
+    ImVec2 p = ImGui::GetCursorScreenPos(); float aw = ImGui::GetContentRegionAvail().x;
+    ImGui::PushFont(fBold, 14.0f); text(BUR, "Chronicle"); ImGui::PopFont();
+    float s = 20 * S;
+    ImVec2 back = ImGui::GetCursorScreenPos();
+    ImGui::SetCursorScreenPos({p.x + aw - s, p.y - 1 * S});
+    bool clicked = ImGui::InvisibleButton("##logfold", {s, s});
+    bool hv = ImGui::IsItemHovered();
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    if (hv) { dl->AddRectFilled({p.x + aw - s, p.y - 1 * S}, {p.x + aw, p.y - 1 * S + s}, rgbU(107, 28, 37, 25), 2 * S); ImGui::SetMouseCursor(ImGuiMouseCursor_Hand); }
+    chevron(dl, {p.x + aw - s / 2, p.y - 1 * S + s / 2}, 5 * S, false, hv ? rgbU(0x8a, 0x1e, 0x2a) : BUR2);
+    tip("Fold the chronicle away");
+    if (clicked) { A.logCollapsed = true; saveSettings(); }
+    ImGui::SetCursorScreenPos(back);
+  }
   ImGui::PushFont(nullptr, 13.0f);
   ImGui::BeginChild("##logc", {0, 0});
   int n = 0;

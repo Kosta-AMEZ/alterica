@@ -6,6 +6,7 @@
 #include "rlImGui.h"
 #include "imgui_internal.h"
 #include <algorithm>
+#include <cstdio>
 #include <chrono>
 #include <filesystem>
 #include <fstream>
@@ -30,6 +31,7 @@ void saveSettings() {
   for (bool b : g_musEnabled) en.push(b ? "1" : "0");
   r.add("newspapers", A.newsMode == NEWS_ALL ? "all" : A.newsMode == NEWS_MINE ? "mine" : "off");
   r.add("fullscreen", A.fullscreen ? "yes" : "no");
+  r.add("chronicle", A.logCollapsed ? "folded" : "open");
   if (g_uiScaleSetting > 0) r.add("ui_scale", fmtNum(g_uiScaleSetting));
   std::ofstream f(userPath("settings.txt")); f << "# Alterica settings\n" << writeScript(r);
 }
@@ -41,6 +43,7 @@ static void loadSettings() {
   if (auto* t = r.find("tracks")) { auto w = t->words(); for (size_t i = 0; i < w.size() && i < g_musEnabled.size(); i++) g_musEnabled[i] = w[i] != "0"; }
   std::string n = r.str("newspapers", "all"); A.newsMode = n == "off" ? NEWS_OFF : n == "mine" ? NEWS_MINE : NEWS_ALL;
   A.fullscreen = r.str("fullscreen", "no") == "yes";
+  A.logCollapsed = r.str("chronicle", "open") == "folded";
   g_uiScaleSetting = (float)r.num("ui_scale", 0);
 }
 
@@ -476,6 +479,24 @@ static void autoShots() {
   // ALTERICA_SHOTS=start only starts a game as the first nation (for testing by hand)
   static bool startOnly = std::string(std::getenv("ALTERICA_SHOTS")) == "start";
   if (startOnly) { if (f == 30) { startGame(0); A.paused = true; } return; }
+  // ALTERICA_SHOTS=selftest opens the menu and works every music control, writing each step to
+  // selftest.txt first, so a crash on another machine shows the step it happened on
+  static bool selfTest = std::string(std::getenv("ALTERICA_SHOTS")) == "selftest";
+  if (selfTest) {
+    static FILE* log = std::fopen(userPath("selftest.txt").c_str(), "w");
+    auto note = [&](const char* what) { if (log) { std::fprintf(log, "frame %d: %s\n", f, what); std::fflush(log); } };
+    static int step = 0;
+    if (f == 30) { note("start a game"); startGame(0); A.paused = true; }
+    else if (f == 40) { note("open the menu"); A.modal = MODAL_MENU; }
+    else if (f == 50) { note("menu shown"); TakeScreenshot("selftest_menu.png"); }
+    else if (f == 52) { note("close the menu"); A.modal = MODAL_NONE; }
+    else if (f >= 60 && f % 4 == 0) {
+      const char* what = musicSelfTest(step++);
+      if (what) { note(what); if (step == 2) TakeScreenshot("selftest_music.png"); }
+      else { note("done"); if (log) std::fclose(log); log = nullptr; A.quit = true; }
+    }
+    return;
+  }
   auto shot = [](const char* n) { TakeScreenshot(n); };
   switch (f) {
     case 30: shot("01_title.png"); A.menuScreen = 1; break;
@@ -522,7 +543,8 @@ static void autoShots() {
       if (first) { VIEW.z = 1.45 * S; VIEW.x = first->x - A.W / 2 / VIEW.z; VIEW.y = first->y - A.H / 2 / VIEW.z; R::clampView(A.W, A.H); }
       break;
     }
-    case 544: shot("24_selected.png"); A.quit = true; break;
+    case 544: shot("24_selected.png"); VIEW.selDots.clear(); A.logCollapsed = true; A.musicPanel = true; break;
+    case 552: shot("25_folded_music.png"); A.quit = true; break;
   }
 }
 

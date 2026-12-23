@@ -147,6 +147,7 @@ inline bool canEnterCell(int oi, int c) {
   return x >= 0 && (FRM[oi * D::NA + x] == 1 || WARM[oi * D::NA + x] == 1);
 }
 void tidyOccupation(); void setCtrl(int c, int ni);
+void sendHomeStranded();   // armies in land they may no longer enter go back to their nearest city
 // pathfinding
 bool lineClear(int oi, double x0, double y0, double x1, double y1);
 int nearestEnterable(int oi, double x, double y, int rmax);

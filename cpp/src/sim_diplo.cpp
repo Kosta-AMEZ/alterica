@@ -203,14 +203,9 @@ void concludePeace(int a, int b, std::vector<int> xGets, std::vector<int> rGets)
   G->c[a].lastPeaceWith = b; G->c[b].lastPeaceWith = a;
   afterPeace();
 }
-void afterPeace() {
-  rebuildDiplo(); ctrlBulkChanged();
-  for (int c = 0; c < NC; c++) {
-    int p = cellProv[c]; if (p < 0) continue;
-    int o = OWNI[p], x = CTRL[c] - 1;
-    if (x != o && (x < 0 || !WARM[x * NA + o])) { CTRL[c] = (uint8_t)(o + 1); ctrlDirty.push_back(c); }
-  }
-  refreshCities();
+// armies left standing in land they may no longer enter (after a peace, or when a war partner
+// leaves the war) go back to their nearest own city; routes that end in such land are dropped
+void sendHomeStranded() {
   std::vector<Dot*> all; for (auto& d : G->dots) all.push_back(d.get());
   for (Dot* d : all) {
     if (canEnterCell(d->oi, cellOf(d->x, d->y))) {
@@ -222,6 +217,16 @@ void afterPeace() {
     std::sort(own.begin(), own.end(), [&](int i, int j) { return hypot2(cities[i].x - d->x, cities[i].y - d->y) < hypot2(cities[j].x - d->x, cities[j].y - d->y); });
     d->x = cities[own[0]].x + rnd() * 4 - 2; d->y = cities[own[0]].y + rnd() * 4 - 2; d->path.clear();
   }
+}
+void afterPeace() {
+  rebuildDiplo(); ctrlBulkChanged();
+  for (int c = 0; c < NC; c++) {
+    int p = cellProv[c]; if (p < 0) continue;
+    int o = OWNI[p], x = CTRL[c] - 1;
+    if (x != o && (x < 0 || !WARM[x * NA + o])) { CTRL[c] = (uint8_t)(o + 1); ctrlDirty.push_back(c); }
+  }
+  refreshCities();
+  sendHomeStranded();
   computeSupply(); recountOcc();
   checkEliminations();
   if (onChange) onChange("diplo", nullptr);
@@ -238,7 +243,7 @@ void checkEliminations() {
       for (auto& w : ws) if (has(w->att, k) || has(w->def, k)) removeFromWar(w.get(), k);
       for (int o = 0; o < NCT; o++) { G->ally[pk(k, o)] = G->ally[pk(o, k)] = 0; G->nap[pk(k, o)] = G->nap[pk(o, k)] = 0; }
       for (int o = 0; o < NCT; o++) { auto& im = G->c[o].improve; im.erase(std::remove(im.begin(), im.end(), k), im.end()); }
-      rebuildDiplo();
+      rebuildDiplo(); sendHomeStranded();
       logMsg(cname(k) + " has ceased to exist.", "war", {k});
       News n; n.kind = NEWS_FALL; n.k = k; n.by = c.lastPeaceWith; news(n);
       if (k == G->player) { Popup p; p.type = "gameover"; popup(p); }
